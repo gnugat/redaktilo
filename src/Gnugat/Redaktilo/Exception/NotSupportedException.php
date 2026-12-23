@@ -19,34 +19,21 @@ namespace Gnugat\Redaktilo\Exception;
  */
 class NotSupportedException extends \LogicException implements Exception
 {
-    /** @var mixed */
-    private $pattern;
-
-    /** @var array */
-    private $searchStrategies;
-
-    /**
-     * @param mixed $pattern
-     */
-    public function __construct($pattern, array $searchStrategies)
+    public function __construct(private $pattern, private array $searchStrategies)
     {
-        $this->pattern = $pattern;
-        $this->searchStrategies = $searchStrategies;
-
         $patternMessage = 'given pattern';
-        if (is_string($pattern) || is_int($pattern)) {
-            $patternMessage .= ' "'.strval($pattern).'"';
+        if (is_string($this->pattern) || is_int($this->pattern)) {
+            $patternMessage .= ' "'.strval($this->pattern).'"';
         }
 
         $message = sprintf(
             'The %s isn\'t supported by the Search Strategies registered in SearchEngine',
-            $patternMessage
+            $patternMessage,
         );
 
         parent::__construct($message);
     }
 
-    /** @return mixed */
     public function getPattern()
     {
         return $this->pattern;

@@ -34,8 +34,6 @@ class SearchEngine
     }
 
     /**
-     * @param mixed $pattern
-     *
      * @return SearchStrategy
      *
      * @throws NotSupportedException If the pattern isn't supported by any registered strategy

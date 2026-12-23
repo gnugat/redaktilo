@@ -21,6 +21,5 @@ interface Command
     /** @return string */
     public function getName();
 
-    /** @param array $input */
     public function execute(array $input);
 }

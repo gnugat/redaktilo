@@ -18,22 +18,13 @@ namespace Gnugat\Redaktilo\Exception;
  */
 class CommandNotFoundException extends \LogicException implements Exception
 {
-    /** @var string */
-    private $name;
-
-    /** @var \Gnugat\Redaktilo\Command\Command[] */
-    private $commands;
-
     /**
      * @param string                              $name
      * @param \Gnugat\Redaktilo\Command\Command[] $commands
      */
-    public function __construct($name, array $commands)
+    public function __construct(private $name, private array $commands)
     {
-        $this->name = $name;
-        $this->commands = $commands;
-
-        $message = sprintf('The command "%s" was not found in CommandInvoker', $name);
+        $message = sprintf('The command "%s" was not found in CommandInvoker', $this->name);
 
         parent::__construct($message);
     }

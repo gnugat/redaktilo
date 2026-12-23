@@ -21,25 +21,14 @@ use Gnugat\Redaktilo\Text;
  */
 class InvalidLineNumberException extends InvalidArgumentException
 {
-    /** @var mixed */
-    private $lineNumber;
-
-    /** @var Text */
-    private $text;
-
     /**
-     * @param mixed  $lineNumber
      * @param string $message
      */
-    public function __construct($lineNumber, Text $text, $message)
+    public function __construct(private $lineNumber, private Text $text, $message)
     {
-        $this->lineNumber = $lineNumber;
-        $this->text = $text;
-
         parent::__construct($message);
     }
 
-    /** @return mixed */
     public function getLineNumber()
     {
         return $this->lineNumber;

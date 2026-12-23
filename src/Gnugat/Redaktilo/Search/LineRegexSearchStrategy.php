@@ -16,7 +16,6 @@ namespace Gnugat\Redaktilo\Search;
  */
 class LineRegexSearchStrategy extends LineSearchStrategy
 {
-    /** {@inheritdoc} */
     protected function findIn(array $lines, $pattern)
     {
         $found = preg_grep($pattern, $lines);
@@ -27,7 +26,6 @@ class LineRegexSearchStrategy extends LineSearchStrategy
         return key($found);
     }
 
-    /** {@inheritdoc} */
     public function supports($pattern)
     {
         if (!is_string($pattern)) {

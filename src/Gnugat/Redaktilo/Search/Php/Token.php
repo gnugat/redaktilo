@@ -16,26 +16,14 @@ namespace Gnugat\Redaktilo\Search\Php;
  */
 class Token
 {
-    /** @var int */
-    private $number;
-
-    /** @var string */
-    private $value;
-
-    /** @var int */
-    private $lineNumber;
-
     /**
      * @param int    $number
      * @param string $value
      * @param int    $lineNumber
      */
-    public function __construct($number = null, $value = null, $lineNumber = null)
+    public function __construct(private $number = null, private $value = null, private $lineNumber = null)
     {
-        trigger_error(__CLASS__.' is no longer supported and will be removed in version 2', \E_USER_DEPRECATED);
-        $this->number = $number;
-        $this->value = $value;
-        $this->lineNumber = $lineNumber;
+        trigger_error(self::class.' is no longer supported and will be removed in version 2', \E_USER_DEPRECATED);
     }
 
     /** @return bool */

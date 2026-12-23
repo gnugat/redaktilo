@@ -19,10 +19,9 @@ use Gnugat\Redaktilo\Text;
  */
 class TextToPhpConverter
 {
-    /** @param TokenBuilder $tokenBuilder */
-    public function __construct(TokenBuilder $tokenBuilder)
-    {
-        $this->tokenBuilder = $tokenBuilder;
+    public function __construct(
+        private TokenBuilder $tokenBuilder,
+    ) {
     }
 
     /**

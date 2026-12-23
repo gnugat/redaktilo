@@ -19,19 +19,12 @@ use Gnugat\Redaktilo\Command\Sanitizer\TextSanitizer;
  */
 class LineInsertAboveCommand implements Command
 {
-    /** @var TextSanitizer */
-    private $textSanitizer;
-
-    /** @var LocationSanitizer */
-    private $locationSanitizer;
-
-    public function __construct(TextSanitizer $textSanitizer, LocationSanitizer $locationSanitizer)
-    {
-        $this->textSanitizer = $textSanitizer;
-        $this->locationSanitizer = $locationSanitizer;
+    public function __construct(
+        private TextSanitizer $textSanitizer,
+        private LocationSanitizer $locationSanitizer,
+    ) {
     }
 
-    /** {@inheritdoc} */
     public function execute(array $input)
     {
         $text = $this->textSanitizer->sanitize($input);
@@ -46,7 +39,6 @@ class LineInsertAboveCommand implements Command
         $text->setCurrentLineNumber($location);
     }
 
-    /** {@inheritdoc} */
     public function getName()
     {
         return 'insert_above';

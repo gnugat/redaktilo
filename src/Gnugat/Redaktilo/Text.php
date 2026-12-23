@@ -51,8 +51,6 @@ class Text
     /**
      * Creates a Text instance from a string.
      *
-     * @param $string
-     *
      * @return static
      */
     public static function fromString($string)
@@ -167,9 +165,7 @@ class Text
      */
     public function getLine($lineNumber = null)
     {
-        if (null === $lineNumber) {
-            $lineNumber = $this->currentLineNumber;
-        }
+        $lineNumber ??= $this->currentLineNumber;
         $this->checkIfLineNumberIsValid($lineNumber);
 
         return $this->lines[$lineNumber];
@@ -187,9 +183,7 @@ class Text
      */
     public function setLine($line, $lineNumber = null)
     {
-        if (null === $lineNumber) {
-            $lineNumber = $this->currentLineNumber;
-        }
+        $lineNumber ??= $this->currentLineNumber;
         $this->checkIfLineNumberIsValid($lineNumber);
         $this->lines[$lineNumber] = $line;
     }

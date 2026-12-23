@@ -20,21 +20,13 @@ use Gnugat\Redaktilo\Exception\InvalidArgumentException;
  */
 class LineReplaceCommand implements Command
 {
-    /** @var TextSanitizer */
-    private $textSanitizer;
-
-    /** @var LocationSanitizer */
-    private $locationSanitizer;
-
-    public function __construct(TextSanitizer $textSanitizer, LocationSanitizer $locationSanitizer)
-    {
-        $this->textSanitizer = $textSanitizer;
-        $this->locationSanitizer = $locationSanitizer;
+    public function __construct(
+        private TextSanitizer $textSanitizer,
+        private LocationSanitizer $locationSanitizer,
+    ) {
     }
 
     /**
-     * {@inheritdoc}
-     *
      * @throws InvalidArgumentException If replacement isn't valid
      */
     public function execute(array $input)
@@ -53,7 +45,6 @@ class LineReplaceCommand implements Command
         $text->setCurrentLineNumber($location);
     }
 
-    /** {@inheritdoc} */
     public function getName()
     {
         return 'replace';

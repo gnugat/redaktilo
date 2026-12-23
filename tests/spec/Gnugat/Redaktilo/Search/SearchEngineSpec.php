@@ -24,7 +24,7 @@ class SearchEngineSpec extends ObjectBehavior
     function it_sort_registered_strategies(
         SearchStrategy $searchStrategy1,
         SearchStrategy $searchStrategy2,
-        SearchStrategy $searchStrategy3
+        SearchStrategy $searchStrategy3,
     ) {
         $pattern = '/ac/';
 

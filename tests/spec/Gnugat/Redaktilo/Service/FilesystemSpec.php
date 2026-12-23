@@ -87,7 +87,7 @@ class FilesystemSpec extends ObjectBehavior
         $file = File::fromArray($lines);
         $file->setFilename($this->copyFilename);
 
-        $symfonyFilesystem->dumpFile($this->copyFilename, $content, null)->shouldBeCalled();
+        $symfonyFilesystem->dumpFile($this->copyFilename, $content)->shouldBeCalled();
 
         $this->write($file);
     }

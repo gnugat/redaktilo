@@ -18,17 +18,12 @@ namespace Gnugat\Redaktilo\Exception;
  */
 class IOException extends \RuntimeException implements Exception
 {
-    /** @var string */
-    private $path;
-
     /**
      * @param string $path
      * @param string $message
      */
-    public function __construct($path, $message, \Exception $previous = null)
+    public function __construct(private $path, $message, ?\Exception $previous = null)
     {
-        $this->path = $path;
-
         parent::__construct($message, 0, $previous);
     }
 

@@ -16,19 +16,17 @@ namespace Gnugat\Redaktilo\Search;
  */
 class SameSearchStrategy extends LineSearchStrategy
 {
-    /** {@inheritdoc} */
     protected function findIn(array $lines, $pattern)
     {
         return array_search($pattern, $lines, true);
     }
 
-    /** {@inheritdoc} */
     public function supports($pattern)
     {
         if (!is_string($pattern)) {
             return false;
         }
-        $hasNoLineBreak = (false === strpos($pattern, "\n"));
+        $hasNoLineBreak = (!str_contains($pattern, "\n"));
 
         return $hasNoLineBreak;
     }

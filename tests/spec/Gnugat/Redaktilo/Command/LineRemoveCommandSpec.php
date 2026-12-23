@@ -34,7 +34,7 @@ class LineRemoveCommandSpec extends ObjectBehavior
 
         $this->beConstructedWith(
             $textSanitizer,
-            $locationSanitizer
+            $locationSanitizer,
         );
     }
 

@@ -64,6 +64,8 @@ class EditorBuilderSpec extends ObjectBehavior
 
     function it_can_have_custom_commands(Command $command)
     {
+        $command->getName()->willReturn('custom-command');
+
         $editor = $this
             ->addCommand($command)
             ->getEditor();
@@ -96,9 +98,9 @@ class EditorBuilderSpec extends ObjectBehavior
                     array_filter(
                         call_user_func_array(
                             'array_merge',
-                            $readProperty($engine, 'searchStrategies')
-                        )
-                    )
+                            $readProperty($engine, 'searchStrategies'),
+                        ),
+                    ),
                 );
 
                 $constraint = new IsEqual($expected);
@@ -119,7 +121,7 @@ class EditorBuilderSpec extends ObjectBehavior
                     $readProperty($engine, 'searchStrategies'),
                     function ($carry, $item) {
                         return $carry + count($item);
-                    }
+                    },
                 );
 
                 return $expected == $count;
@@ -137,7 +139,9 @@ class EditorBuilderSpec extends ObjectBehavior
     {
         $reflectedClass = new \ReflectionObject($object);
         $property = $reflectedClass->getProperty($propertyName);
-        $property->setAccessible(true);
+        if (\PHP_VERSION_ID < 80100) {
+            $property->setAccessible(true);
+        }
 
         return $property->getValue($object);
     }
