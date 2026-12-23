@@ -12,27 +12,30 @@ changes, improvements or alternatives may be given).
 
 Here's some tips to make you the best contributor ever:
 
-* [Green tests](#green-tests)
+* [Getting started](#getting-started)
 * [Standard code](#standard-code)
 * [Specifications](#specifications)
 * [Use cases](#use-cases)
+* [Full QA check](#full-qa-check)
 * [Keeping your fork up-to-date](#keeping-your-fork-up-to-date)
 
-## Green tests
+## Getting started
 
-Run the tests using the following script:
+First, set up your local environment:
 
 ```console
-$ bin/tester.sh
+make lib-init
 ```
+
+> **Note**: Run `make` or `make help` to see all available commands.
 
 ## Standard code
 
-Use [PHP CS fixer](http://cs.sensiolabs.org/) to make your code compliant with
+Use [PHP CS fixer](https://cs.symfony.com/) to make your code compliant with
 Redaktilo's coding standards:
 
 ```console
-$ php-cs-fixer fix --config=sf23 .
+make cs-fix
 ```
 
 ## Specifications
@@ -42,31 +45,31 @@ Redaktilo drives its development using [phpspec](http://www.phpspec.net/).
 First boostrap the code for the Specification:
 
 ```console
-$ phpspec describe 'Gnugat\Redaktilo\MyNewClass'
+docker exec gnugat-redaktilo vendor/bin/phpspec describe 'Gnugat\Redaktilo\MyNewClass'
 ```
 
 Then write the code for the Specification:
 
 ```console
-$ $EDITOR spec/Gnugat/Redaktilo/MyNewClass.php
+$EDITOR tests/spec/Gnugat/Redaktilo/MyNewClassSpec.php
 ```
 
 Next, bootstrap the code for the corresponding clas:
 
 ```console
-$ phpspec run
+make phpspec
 ```
 
 Follow that by writing the code of the corresponding class:
 
 ```console
-$ $EDITOR src/Gnugat/Redaktilo/MyNewClass.php
+$EDITOR src/Gnugat/Redaktilo/MyNewClass.php
 ```
 
 Finally, execute the specifications:
 
 ```
-$ phpspec run
+make phpspec
 ```
 
 They should be green!
@@ -77,6 +80,14 @@ Redaktilo has been created to fulfill actual needs. To keep sure of it, use
 cases are created and are automated: they become part of the test suite.
 
 Have a look at `tests/examples`, you might add your own.
+
+## Full QA check
+
+Before submitting your pull request, run the full QA pipeline:
+
+```console
+make lib-qa
+```
 
 ## Keeping your fork up-to-date
 
