@@ -15,7 +15,7 @@ Also:
 * upgraded PHP CS Fixer to v3 and PHPUnit to v9.6
 * dockerized for local development
 
-## 1.7.4: PHP 8
+## 2.0.1: PHP 8
 
 * added support for PHP 8
 

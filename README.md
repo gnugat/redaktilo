@@ -10,7 +10,7 @@ editor-like object.
 Use [Composer](http://getcomposer.org/) to install Redaktilo in your projects:
 
 ```console
-$ composer require "gnugat/redaktilo:^2.0"
+$ composer require "gnugat/redaktilo:^2.1"
 ```
 
 Redaktilo provides an `Editor` class which can be instanciated using
