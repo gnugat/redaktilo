@@ -18,17 +18,12 @@ namespace Gnugat\Redaktilo\Exception;
  */
 class FileNotFoundException extends \RuntimeException implements Exception
 {
-    /** @var string */
-    private $path;
-
     /**
      * @param string $path
      */
-    public function __construct($path, \Exception $previous = null)
+    public function __construct(private $path, ?\Exception $previous = null)
     {
-        $this->path = $path;
-
-        $message = sprintf('Failed to open "%s" because it does not exist.', $path);
+        $message = sprintf('Failed to open "%s" because it does not exist.', $this->path);
 
         parent::__construct($message, 0, $previous);
     }

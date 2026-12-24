@@ -29,18 +29,21 @@
         }
     ],
     "require": {
-        "php": "^7.2 || ^8.0",
-        "symfony/filesystem": "^5.0"
+        "php": "^8.0",
+        "symfony/filesystem": "^5.4 || ^6.4 || ^7.4 || ^8.0"
     },
     "require-dev": {
-        "friends-of-phpspec/phpspec-expect": "^3.1 || ^4.0",
-        "friendsofphp/php-cs-fixer": "^2.16",
-        "phpspec/phpspec": "^6.1 || ^7.0",
-        "phpunit/phpunit": "^8.4"
+        "friends-of-phpspec/phpspec-expect": "^4.0",
+        "friendsofphp/php-cs-fixer": "^3.88",
+        "phpspec/phpspec": "^7.6 || ^8.4",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^9.6",
+        "rector/rector": "^2.3",
+        "rector/swiss-knife": "^2.3"
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "2.0-dev"
+            "dev-main": "2.1-dev"
         }
     }
 }

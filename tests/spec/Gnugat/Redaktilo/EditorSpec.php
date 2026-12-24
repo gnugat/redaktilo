@@ -27,14 +27,14 @@ class EditorSpec extends ObjectBehavior
         File $file,
         Filesystem $filesystem,
         SearchEngine $searchEngine,
-        CommandInvoker $commandInvoker
+        CommandInvoker $commandInvoker,
     ) {
         $file->getFilename()->willReturn(self::FILENAME);
 
         $this->beConstructedWith(
             $filesystem,
             $searchEngine,
-            $commandInvoker
+            $commandInvoker,
         );
     }
 
@@ -49,7 +49,7 @@ class EditorSpec extends ObjectBehavior
     function it_cannot_open_new_files(Filesystem $filesystem, File $file)
     {
         $exception = new \Gnugat\Redaktilo\Exception\FileNotFoundException(
-            self::FILENAME
+            self::FILENAME,
         );
 
         $filesystem->exists(self::FILENAME)->willReturn(false);
@@ -76,7 +76,7 @@ class EditorSpec extends ObjectBehavior
     function it_moves_the_cursor_above_the_current_line(
         SearchEngine $searchEngine,
         SearchStrategy $searchStrategy,
-        Text $text
+        Text $text,
     ) {
         $pattern = 'Nobody expects the Spanish Inquisition!';
         $foundLineNumber = 4423;
@@ -95,7 +95,7 @@ class EditorSpec extends ObjectBehavior
     function it_moves_the_cursor_above_the_given_line(
         SearchEngine $searchEngine,
         SearchStrategy $searchStrategy,
-        Text $text
+        Text $text,
     ) {
         $pattern = 'Nobody expects the Spanish Inquisition!';
         $foundLineNumber = 4423;
@@ -114,7 +114,7 @@ class EditorSpec extends ObjectBehavior
     function it_moves_the_cursor_below_the_current_line(
         SearchEngine $searchEngine,
         SearchStrategy $searchStrategy,
-        Text $text
+        Text $text,
     ) {
         $pattern = 'No one expects the Spanish inquisition!';
         $foundLineNumber = 42;
@@ -133,7 +133,7 @@ class EditorSpec extends ObjectBehavior
     function it_moves_the_cursor_below_the_given_line(
         SearchEngine $searchEngine,
         SearchStrategy $searchStrategy,
-        Text $text
+        Text $text,
     ) {
         $pattern = 'No one expects the Spanish inquisition!';
         $foundLineNumber = 42;
@@ -152,7 +152,7 @@ class EditorSpec extends ObjectBehavior
     function it_checks_pattern_existence_above_the_current_line(
         SearchEngine $searchEngine,
         SearchStrategy $searchStrategy,
-        Text $text
+        Text $text,
     ) {
         $pattern = 'Nobody expects the Spanish Inquisition!';
         $foundLineNumber = 4423;
@@ -169,7 +169,7 @@ class EditorSpec extends ObjectBehavior
     function it_checks_pattern_existence_above_the_given_line(
         SearchEngine $searchEngine,
         SearchStrategy $searchStrategy,
-        Text $text
+        Text $text,
     ) {
         $pattern = 'Nobody expects the Spanish Inquisition!';
         $foundLineNumber = 4423;
@@ -186,7 +186,7 @@ class EditorSpec extends ObjectBehavior
     function it_checks_pattern_existence_below_the_current_line(
         SearchEngine $searchEngine,
         SearchStrategy $searchStrategy,
-        Text $text
+        Text $text,
     ) {
         $pattern = 'No one expects the Spanish inquisition!';
         $foundLineNumber = 42;
@@ -203,7 +203,7 @@ class EditorSpec extends ObjectBehavior
     function it_checks_pattern_existence_below_the_given_line(
         SearchEngine $searchEngine,
         SearchStrategy $searchStrategy,
-        Text $text
+        Text $text,
     ) {
         $pattern = 'No one expects the Spanish inquisition!';
         $foundLineNumber = 42;
@@ -219,7 +219,7 @@ class EditorSpec extends ObjectBehavior
 
     function it_inserts_lines_above_the_current_one(
         CommandInvoker $commandInvoker,
-        Text $text
+        Text $text,
     ) {
         $addition = 'We are the knights who say Ni!';
         $input = [
@@ -235,7 +235,7 @@ class EditorSpec extends ObjectBehavior
 
     function it_inserts_lines_above_the_given_one(
         CommandInvoker $commandInvoker,
-        Text $text
+        Text $text,
     ) {
         $lineNumber = 43;
         $addition = 'We are the knights who say Ni!';
@@ -252,7 +252,7 @@ class EditorSpec extends ObjectBehavior
 
     function it_inserts_lines_below_the_current_one(
         CommandInvoker $commandInvoker,
-        Text $text
+        Text $text,
     ) {
         $addition = 'We are the knights who say Ni!';
         $input = [
@@ -268,7 +268,7 @@ class EditorSpec extends ObjectBehavior
 
     function it_inserts_lines_below_the_given_one(
         CommandInvoker $commandInvoker,
-        Text $text
+        Text $text,
     ) {
         $lineNumber = 43;
         $addition = 'We are the knights who say Ni!';
@@ -285,7 +285,7 @@ class EditorSpec extends ObjectBehavior
 
     function it_replaces_the_current_line(
         CommandInvoker $commandInvoker,
-        Text $text
+        Text $text,
     ) {
         $replacement = 'We are knights who say Ni!';
         $input = [
@@ -301,7 +301,7 @@ class EditorSpec extends ObjectBehavior
 
     function it_replaces_the_given_line(
         CommandInvoker $commandInvoker,
-        Text $text
+        Text $text,
     ) {
         $lineNumber = 43;
         $replacement = 'We are knights who say Ni!';
@@ -318,7 +318,7 @@ class EditorSpec extends ObjectBehavior
 
     function it_replaces_all_occurences(
         CommandInvoker $commandInvoker,
-        Text $text
+        Text $text,
     ) {
         $pattern = '/*/';
         $replacement = 'Spam';
@@ -335,7 +335,7 @@ class EditorSpec extends ObjectBehavior
 
     function it_removes_the_current_line(
         CommandInvoker $commandInvoker,
-        Text $text
+        Text $text,
     ) {
         $input = [
             'text' => $text,
@@ -349,7 +349,7 @@ class EditorSpec extends ObjectBehavior
 
     function it_removes_the_given_line(
         CommandInvoker $commandInvoker,
-        Text $text
+        Text $text,
     ) {
         $lineNumber = 43;
         $input = [

@@ -34,7 +34,7 @@ class LineInsertBelowCommandSpec extends ObjectBehavior
 
         $this->beConstructedWith(
             $textSanitizer,
-            $locationSanitizer
+            $locationSanitizer,
         );
     }
 

@@ -17,8 +17,6 @@ use Gnugat\Redaktilo\Text;
 class TextSanitizer implements InputSanitizer
 {
     /**
-     * {@inheritdoc}
-     *
      * @return Text
      *
      * @throws InvalidArgumentException If the text parameter is missing

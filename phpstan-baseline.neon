@@ -1,0 +1,7 @@
+parameters:
+  ignoreErrors:
+    -
+      # Text::fromString() and Text::fromArray() are also used to create File
+      identifier: new.static
+      count: 2
+      path: src/Gnugat/Redaktilo/Text.php

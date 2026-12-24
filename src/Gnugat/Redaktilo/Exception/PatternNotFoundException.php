@@ -22,27 +22,15 @@ use Gnugat\Redaktilo\Text;
  */
 class PatternNotFoundException extends \RuntimeException implements Exception
 {
-    /** @var mixed */
-    private $pattern;
-
-    /** @var Text */
-    private $text;
-
-    /**
-     * @param mixed $pattern
-     */
-    public function __construct($pattern, Text $text)
+    public function __construct(private $pattern, private Text $text)
     {
-        $this->pattern = $pattern;
-        $this->text = $text;
-
         $patternMessage = 'given pattern';
-        if (is_string($pattern) || is_int($pattern)) {
-            $patternMessage .= ' "'.strval($pattern).'"';
+        if (is_string($this->pattern) || is_int($this->pattern)) {
+            $patternMessage .= ' "'.strval($this->pattern).'"';
         }
         $textMessage = 'the given text';
-        if ($text instanceof File) {
-            $textMessage = 'the given file '.$text->getFilename();
+        if ($this->text instanceof File) {
+            $textMessage = 'the given file '.$this->text->getFilename();
         }
 
         $message = sprintf('The %s couldn\'t be find in %s', $patternMessage, $textMessage);
@@ -50,7 +38,6 @@ class PatternNotFoundException extends \RuntimeException implements Exception
         parent::__construct($message);
     }
 
-    /** @return mixed */
     public function getPattern()
     {
         return $this->pattern;

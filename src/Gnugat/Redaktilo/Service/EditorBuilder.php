@@ -63,7 +63,7 @@ final class EditorBuilder
     private $contentFactory;
 
     /** @return TextToPhpConverter */
-    protected function getPhpConverter()
+    private function getPhpConverter()
     {
         if ($this->phpConverter) {
             return $this->phpConverter;
@@ -74,7 +74,7 @@ final class EditorBuilder
     }
 
     /** @return SearchEngine */
-    protected function getSearchEngine()
+    private function getSearchEngine()
     {
         if ($this->searchEngine) {
             return $this->searchEngine;
@@ -98,7 +98,7 @@ final class EditorBuilder
     }
 
     /** @return CommandInvoker */
-    protected function getCommandInvoker()
+    private function getCommandInvoker()
     {
         if ($this->commandInvoker) {
             return $this->commandInvoker;
@@ -119,7 +119,7 @@ final class EditorBuilder
     }
 
     /** @return Filesystem */
-    protected function getFilesystem()
+    private function getFilesystem()
     {
         if ($this->filesystem) {
             return $this->filesystem;
@@ -134,7 +134,7 @@ final class EditorBuilder
         return new Editor(
             $this->getFilesystem(),
             $this->getSearchEngine(),
-            $this->getCommandInvoker()
+            $this->getCommandInvoker(),
         );
     }
 
@@ -181,7 +181,7 @@ final class EditorBuilder
     }
 
     /** @return TextSanitizer */
-    protected function getTextSanitizer()
+    private function getTextSanitizer()
     {
         if ($this->textSanitizer) {
             return $this->textSanitizer;
@@ -191,7 +191,7 @@ final class EditorBuilder
     }
 
     /** @return LocationSanitizer */
-    protected function getLocationSanitizer()
+    private function getLocationSanitizer()
     {
         if ($this->locationSanitizer) {
             return $this->locationSanitizer;
@@ -201,7 +201,7 @@ final class EditorBuilder
     }
 
     /** @return ContentFactory */
-    protected function getContentFactory()
+    private function getContentFactory()
     {
         if ($this->contentFactory) {
             return $this->contentFactory;

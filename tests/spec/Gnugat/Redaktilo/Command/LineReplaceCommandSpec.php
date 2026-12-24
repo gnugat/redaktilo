@@ -37,7 +37,7 @@ class LineReplaceCommandSpec extends ObjectBehavior
 
         $this->beConstructedWith(
             $textSanitizer,
-            $locationSanitizer
+            $locationSanitizer,
         );
     }
 

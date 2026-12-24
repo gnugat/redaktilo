@@ -13,7 +13,6 @@ namespace Gnugat\Redaktilo\Command;
 
 use Gnugat\Redaktilo\Command\Sanitizer\TextSanitizer;
 use Gnugat\Redaktilo\Service\ContentFactory;
-use Gnugat\Redaktilo\Service\TextFactory;
 use Gnugat\Redaktilo\Text;
 
 /**
@@ -21,22 +20,12 @@ use Gnugat\Redaktilo\Text;
  */
 class LineReplaceAllCommand implements Command
 {
-    /** @var ContentFactory */
-    private $contentFactory;
-
-    /** @var TextSanitizer */
-    private $textSanitizer;
-
-    /**
-     * @param TextFactory $textFactory
-     */
-    public function __construct(ContentFactory $contentFactory, TextSanitizer $textSanitizer)
-    {
-        $this->contentFactory = $contentFactory;
-        $this->textSanitizer = $textSanitizer;
+    public function __construct(
+        private ContentFactory $contentFactory,
+        private TextSanitizer $textSanitizer,
+    ) {
     }
 
-    /** {@inheritdoc} */
     public function execute(array $input)
     {
         $text = $this->textSanitizer->sanitize($input);
@@ -49,7 +38,6 @@ class LineReplaceAllCommand implements Command
         $text->setLines($replacedText->getLines());
     }
 
-    /** {@inheritdoc} */
     public function getName()
     {
         return 'replace_all';

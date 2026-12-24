@@ -1,6 +1,21 @@
 # Changes between versions
 
-## 1.7.4: PHP 8
+## 2.1.0: Symfony 5.4 to 8, PHP 8.0
+
+* added support for Symfony Filesystem 6, 7 and 8
+* fixed PHP 8.2 and 8.4 deprecations (dynamic property, implicitly nullable parameters)
+* dropped support for PHP < 8.0
+* dropped support for Symfony Filesystem < 5.4
+
+Also:
+
+* setup Github Actions
+* changed tooling from scripts to Makefile
+* installed phpstan, rector and swiss-knife as dev dependencies
+* upgraded PHP CS Fixer to v3 and PHPUnit to v9.6
+* dockerized for local development
+
+## 2.0.1: PHP 8
 
 * added support for PHP 8
 

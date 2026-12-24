@@ -16,11 +16,6 @@ use PhpSpec\ObjectBehavior;
 
 class CommandInvokerSpec extends ObjectBehavior
 {
-    function let(Command $command)
-    {
-        $this->addCommand($command);
-    }
-
     function it_fails_when_the_command_is_not_supported(Command $command)
     {
         $name = 'test';

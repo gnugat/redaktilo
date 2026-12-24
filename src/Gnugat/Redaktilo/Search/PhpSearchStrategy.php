@@ -22,20 +22,15 @@ use Gnugat\Redaktilo\Text;
  */
 class PhpSearchStrategy implements SearchStrategy
 {
-    /** @var TextToPhpConverter */
-    private $converter;
-
-    /** @param TextToPhpConverter $converter */
-    public function __construct(TextToPhpConverter $converter)
-    {
-        $this->converter = $converter;
+    public function __construct(
+        private TextToPhpConverter $converter,
+    ) {
     }
 
-    /** {@inheritdoc} */
     public function findAbove(Text $text, $pattern, $location = null)
     {
-        trigger_error(__CLASS__.' is no longer supported and will be removed in version 2', \E_USER_DEPRECATED);
-        $location = (null !== $location ? $location : $text->getCurrentLineNumber());
+        trigger_error(self::class.' is no longer supported and will be removed in version 2', \E_USER_DEPRECATED);
+        $location ??= $text->getCurrentLineNumber();
         $tokens = $this->converter->from($text);
         $reversedTokens = array_reverse($tokens);
         $total = count($reversedTokens);
@@ -49,11 +44,10 @@ class PhpSearchStrategy implements SearchStrategy
         return $this->findIn($reversedTokens, $index, $pattern);
     }
 
-    /** {@inheritdoc} */
     public function findBelow(Text $text, $pattern, $location = null)
     {
-        trigger_error(__CLASS__.' is no longer supported and will be removed in version 2', \E_USER_DEPRECATED);
-        $location = (null !== $location ? $location : $text->getCurrentLineNumber()) + 1;
+        trigger_error(self::class.' is no longer supported and will be removed in version 2', \E_USER_DEPRECATED);
+        $location = ($location ?? $text->getCurrentLineNumber()) + 1;
         $tokens = $this->converter->from($text);
         $total = count($tokens);
         for ($index = 0; $index < $total; ++$index) {
@@ -66,10 +60,9 @@ class PhpSearchStrategy implements SearchStrategy
         return $this->findIn($tokens, $index, $pattern);
     }
 
-    /** {@inheritdoc} */
     public function supports($pattern)
     {
-        trigger_error(__CLASS__.' is no longer supported and will be removed in version 2', \E_USER_DEPRECATED);
+        trigger_error(self::class.' is no longer supported and will be removed in version 2', \E_USER_DEPRECATED);
         if (!is_array($pattern)) {
             return false;
         }
@@ -83,10 +76,7 @@ class PhpSearchStrategy implements SearchStrategy
     }
 
     /**
-     * @param int   $index
-     * @param mixed $pattern
-     *
-     * @return mixed
+     * @param int $index
      */
     private function findIn(array $collection, $index, $pattern)
     {
@@ -105,8 +95,6 @@ class PhpSearchStrategy implements SearchStrategy
 
     /**
      * @param int $index
-     *
-     * @return mixed
      */
     private function match(array $wantedTokens, array $tokens, $index)
     {

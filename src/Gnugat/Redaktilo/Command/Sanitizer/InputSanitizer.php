@@ -18,8 +18,5 @@ namespace Gnugat\Redaktilo\Command\Sanitizer;
  */
 interface InputSanitizer
 {
-    /**
-     * @return mixed
-     */
     public function sanitize(array $input);
 }

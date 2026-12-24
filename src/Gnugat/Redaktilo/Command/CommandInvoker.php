@@ -21,7 +21,6 @@ class CommandInvoker
     /** @var Command[] */
     private $commands = [];
 
-    /** @param Command $command */
     public function addCommand(Command $command)
     {
         $this->commands[$command->getName()] = $command;

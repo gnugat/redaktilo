@@ -26,10 +26,7 @@ interface SearchStrategy
      * If no line number is given, the current line number of the text is used.
      * If the pattern doesn't match anything, returns false.
      *
-     * @param mixed $pattern
-     * @param int   $location
-     *
-     * @return mixed
+     * @param int $location
      */
     public function findAbove(Text $text, $pattern, $location = null);
 
@@ -39,16 +36,11 @@ interface SearchStrategy
      * If no line number is given, the current line number of the text is used.
      * If the pattern doesn't match anything, returns false.
      *
-     * @param mixed $pattern
-     * @param int   $location
-     *
-     * @return mixed
+     * @param int $location
      */
     public function findBelow(Text $text, $pattern, $location = null);
 
     /**
-     * @param mixed $pattern
-     *
      * @return bool
      */
     public function supports($pattern);

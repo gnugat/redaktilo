@@ -29,12 +29,9 @@ class Filesystem
     /** @var ContentFactory */
     private $contentFactory;
 
-    /**
-     * @param ContentFactory $contentFactory
-     */
     public function __construct(
         SymfonyFilesystem $symfonyFilesystem,
-        ContentFactory $contentFactory = null
+        ?ContentFactory $contentFactory = null,
     ) {
         $this->symfonyFilesystem = $symfonyFilesystem;
         // @deprecated 1.3 ContentFactory becomes mandatory
@@ -117,7 +114,7 @@ class Filesystem
         $content = $this->contentFactory->make($file);
 
         try {
-            $this->symfonyFilesystem->dumpFile($filename, $content, null);
+            $this->symfonyFilesystem->dumpFile($filename, $content);
         } catch (SymfonyIOException $e) {
             $message = sprintf('Failed to write "%s".', $filename);
 

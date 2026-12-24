@@ -34,23 +34,11 @@ use Gnugat\Redaktilo\Service\Filesystem;
  */
 class Editor
 {
-    /** @var Filesystem */
-    private $filesystem;
-
-    /** @var SearchEngine */
-    private $searchEngine;
-
-    /** @var CommandInvoker */
-    private $commandInvoker;
-
     public function __construct(
-        Filesystem $filesystem,
-        SearchEngine $searchEngine,
-        CommandInvoker $commandInvoker
+        private Filesystem $filesystem,
+        private SearchEngine $searchEngine,
+        private CommandInvoker $commandInvoker,
     ) {
-        $this->filesystem = $filesystem;
-        $this->searchEngine = $searchEngine;
-        $this->commandInvoker = $commandInvoker;
     }
 
     /**
@@ -95,11 +83,10 @@ class Editor
      * Searches the given pattern in the Text above the current line.
      * If the pattern is found, the current line is set to it.
      *
-     * @param mixed $pattern
-     * @param int   $location
+     * @param int $location
      *
-     * @throws PatternNotFoundException                          If the pattern hasn't been found
-     * @throws \Gnugat\Redaktilo\Exception\NotSupportedException If the given pattern isn't supported by any registered strategy
+     * @throws PatternNotFoundException        If the pattern hasn't been found
+     * @throws Exception\NotSupportedException If the given pattern isn't supported by any registered strategy
      *
      * @api
      */
@@ -118,11 +105,10 @@ class Editor
      * Searches the given pattern in the Text below the current line.
      * If the pattern is found, the current line is set to it.
      *
-     * @param mixed $pattern
-     * @param int   $location
+     * @param int $location
      *
-     * @throws PatternNotFoundException                          If the pattern hasn't been found
-     * @throws \Gnugat\Redaktilo\Exception\NotSupportedException If the given pattern isn't supported by any registered strategy
+     * @throws PatternNotFoundException        If the pattern hasn't been found
+     * @throws Exception\NotSupportedException If the given pattern isn't supported by any registered strategy
      *
      * @api
      */
@@ -141,12 +127,11 @@ class Editor
      * Checks the presence of the given pattern in the Text above the current
      * line.
      *
-     * @param mixed $pattern
-     * @param int   $location
+     * @param int $location
      *
      * @return bool
      *
-     * @throws \Gnugat\Redaktilo\Exception\NotSupportedException If the given pattern isn't supported by any registered strategy
+     * @throws Exception\NotSupportedException If the given pattern isn't supported by any registered strategy
      *
      * @api
      */
@@ -162,12 +147,11 @@ class Editor
      * Checks the presence of the given pattern in the Text below the current
      * line.
      *
-     * @param mixed $pattern
-     * @param int   $location
+     * @param int $location
      *
      * @return bool
      *
-     * @throws \Gnugat\Redaktilo\Exception\NotSupportedException If the given pattern isn't supported by any registered strategy
+     * @throws Exception\NotSupportedException If the given pattern isn't supported by any registered strategy
      *
      * @api
      */
@@ -279,7 +263,7 @@ class Editor
      *
      * @param string $name
      *
-     * @throws \Gnugat\Redaktilo\Exception\CommandNotFoundException If the command isn't found in the CommandInvoker
+     * @throws Exception\CommandNotFoundException If the command isn't found in the CommandInvoker
      *
      * @api
      */

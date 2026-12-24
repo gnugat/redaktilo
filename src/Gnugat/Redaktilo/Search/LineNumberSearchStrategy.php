@@ -20,11 +20,10 @@ use Gnugat\Redaktilo\Text;
  */
 class LineNumberSearchStrategy implements SearchStrategy
 {
-    /** {@inheritdoc} */
     public function findAbove(Text $text, $pattern, $location = null)
     {
-        trigger_error(__CLASS__.' has been replaced by Text#setCurrentLineNumber', \E_USER_DEPRECATED);
-        $foundLineNumber = (null !== $location ? $location : $text->getCurrentLineNumber()) - $pattern;
+        trigger_error(self::class.' has been replaced by Text#setCurrentLineNumber', \E_USER_DEPRECATED);
+        $foundLineNumber = ($location ?? $text->getCurrentLineNumber()) - $pattern;
         if (0 > $foundLineNumber || $foundLineNumber >= $text->getLength()) {
             return false;
         }
@@ -32,11 +31,10 @@ class LineNumberSearchStrategy implements SearchStrategy
         return $foundLineNumber;
     }
 
-    /** {@inheritdoc} */
     public function findBelow(Text $text, $pattern, $location = null)
     {
-        trigger_error(__CLASS__.' has been replaced by Text#setCurrentLineNumber', \E_USER_DEPRECATED);
-        $foundLineNumber = (null !== $location ? $location : $text->getCurrentLineNumber()) + $pattern;
+        trigger_error(self::class.' has been replaced by Text#setCurrentLineNumber', \E_USER_DEPRECATED);
+        $foundLineNumber = ($location ?? $text->getCurrentLineNumber()) + $pattern;
         if (0 > $foundLineNumber || $foundLineNumber >= $text->getLength()) {
             return false;
         }
@@ -44,10 +42,9 @@ class LineNumberSearchStrategy implements SearchStrategy
         return $foundLineNumber;
     }
 
-    /** {@inheritdoc} */
     public function supports($pattern)
     {
-        trigger_error(__CLASS__.' has been replaced by Text#setCurrentLineNumber', \E_USER_DEPRECATED);
+        trigger_error(self::class.' has been replaced by Text#setCurrentLineNumber', \E_USER_DEPRECATED);
 
         return is_int($pattern) && $pattern >= 0;
     }

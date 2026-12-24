@@ -15,24 +15,18 @@ use Gnugat\Redaktilo\Exception\InvalidLineNumberException;
 
 class LocationSanitizer implements InputSanitizer
 {
-    /** @var TextSanitizer */
-    private $textSanitizer;
-
-    /** @param TextSanitizer $textSanitizer */
-    public function __construct(TextSanitizer $textSanitizer)
-    {
-        $this->textSanitizer = $textSanitizer;
+    public function __construct(
+        private TextSanitizer $textSanitizer,
+    ) {
     }
 
     /**
-     * {@inheritdoc}
-     *
      * @return int
      */
     public function sanitize(array $input)
     {
         $text = $this->textSanitizer->sanitize($input);
-        $location = isset($input['location']) ? $input['location'] : null;
+        $location = $input['location'] ?? null;
         if (null === $location) {
             return $text->getCurrentLineNumber();
         }

@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace Sensio\Bundle\GeneratorBundle\Manipulator;
+namespace example\Gnugat\Redaktilo;
 
 use Gnugat\Redaktilo\EditorFactory;
 use PHPUnit\Framework\TestCase;

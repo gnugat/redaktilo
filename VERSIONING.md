@@ -17,6 +17,16 @@ The versioning is inspired by [Semantic Versioning](http://semver.org/):
 Classes and methods marked with the `@api` tag are considered to be the public
 API of this project.
 
+### PHP and dependency requirements
+
+Composer only installs a release if the project meets its requirements, so
+changing them follows these rules:
+
+* a PATCH version never drops support for a version of PHP or of a dependency
+* a MINOR version can drop support for one, if users don't have to change their code
+* a MAJOR version is needed when users have to change their code, for example
+  because a class from a dependency changed and it is part of our public API
+
 ## Branching Model
 
 The branching is inspired by [@jbenet](https://github.com/jbenet)
