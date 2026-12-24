@@ -1,10 +1,10 @@
 template:
     url: https://github.com/CouscousPHP/Template-Light.git
 
-baseUrl: http://gnugat.github.io/redaktilo
+baseUrl: https://gnugat.github.io/redaktilo
 
 title: Redaktilo
-subTitle: An easy "line manipulation" PHP lib: jump, insert and do anything!
+subTitle: 'An easy "line manipulation" PHP lib: jump, insert and do anything!'
 
 github:
     user: gnugat
