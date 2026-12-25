@@ -30,7 +30,7 @@
     ],
     "require": {
         "php": "^8.0",
-        "symfony/filesystem": "^5.4 || ^6.4 || ^7.4 || ^8.0"
+        "symfony/filesystem": "^5.4 || ^6.0 || ^7.0 || ^8.0"
     },
     "require-dev": {
         "friends-of-phpspec/phpspec-expect": "^4.0",

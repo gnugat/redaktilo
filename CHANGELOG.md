@@ -1,5 +1,9 @@
 # Changes between versions
 
+## 2.1.1: All Symfony 6 and 7 versions
+
+* allowed Symfony Filesystem 6.0 to 6.3, and 7.0 to 7.3
+
 ## 2.1.0: Symfony 5.4 to 8, PHP 8.0
 
 * added support for Symfony Filesystem 6, 7 and 8
