@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -19,7 +21,7 @@ class TextSpec extends ObjectBehavior
     private $content;
     private $lines;
 
-    function let()
+    function let(): void
     {
         $rootPath = __DIR__.'/../../../../';
         $filename = '%s/tests/fixtures/sources/life-of-brian.txt';
@@ -30,7 +32,7 @@ class TextSpec extends ObjectBehavior
         $this->beConstructedThrough('fromString', [$this->content]);
     }
 
-    function it_has_lines()
+    function it_has_lines(): void
     {
         $newContent = [
             'This',
@@ -43,7 +45,7 @@ class TextSpec extends ObjectBehavior
         $this->getLines()->shouldBe($newContent);
     }
 
-    function it_has_a_length()
+    function it_has_a_length(): void
     {
         $newContent = [
             'YOU',
@@ -57,7 +59,7 @@ class TextSpec extends ObjectBehavior
         $this->getLength()->shouldBe(3);
     }
 
-    function it_has_a_current_line_number()
+    function it_has_a_current_line_number(): void
     {
         $this->getCurrentLineNumber()->shouldBe(0);
 
@@ -67,16 +69,15 @@ class TextSpec extends ObjectBehavior
         $this->getCurrentLineNumber()->shouldBe($middleLine);
     }
 
-    function it_fails_when_the_line_number_is_invalid()
+    function it_fails_when_the_line_number_is_invalid(): void
     {
         $exception = '\Gnugat\Redaktilo\Exception\InvalidLineNumberException';
 
-        $this->shouldThrow($exception)->duringSetCurrentLineNumber('toto');
         $this->shouldThrow($exception)->duringSetCurrentLineNumber(-1);
         $this->shouldThrow($exception)->duringSetCurrentLineNumber(9);
     }
 
-    function it_has_a_line_break()
+    function it_has_a_line_break(): void
     {
         $newLineBreak = "\r\n";
 
@@ -86,7 +87,7 @@ class TextSpec extends ObjectBehavior
         $this->getLineBreak()->shouldBe($newLineBreak);
     }
 
-    function it_manipulates_the_current_line()
+    function it_manipulates_the_current_line(): void
     {
         $line = '[A guard struggles not to snigger]';
         $this->setCurrentLineNumber(1);
@@ -96,7 +97,7 @@ class TextSpec extends ObjectBehavior
         $this->getLine()->shouldBe($line);
     }
 
-    function it_manipulates_the_given_line()
+    function it_manipulates_the_given_line(): void
     {
         $lineNumber = 5;
         $line = '[Even more sniggering]';
@@ -106,21 +107,19 @@ class TextSpec extends ObjectBehavior
         $this->getLine($lineNumber)->shouldBe($line);
     }
 
-    function it_cannot_manipulate_an_invalid_line()
+    function it_cannot_manipulate_an_invalid_line(): void
     {
         $exception = '\Gnugat\Redaktilo\Exception\InvalidLineNumberException';
         $line = 'I came here to learn how to fly an aeroplane';
 
-        $this->shouldThrow($exception)->duringSetLine($line, 'toto');
         $this->shouldThrow($exception)->duringSetLine($line, -1);
         $this->shouldThrow($exception)->duringSetLine($line, 9);
 
-        $this->shouldThrow($exception)->duringGetLine('toto');
         $this->shouldThrow($exception)->duringGetLine(-1);
         $this->shouldThrow($exception)->duringGetLine(9);
     }
 
-    function it_increments_current_line_number()
+    function it_increments_current_line_number(): void
     {
         $this->setCurrentLineNumber(0);
         $this->incrementCurrentLineNumber(2);
@@ -128,20 +127,19 @@ class TextSpec extends ObjectBehavior
         $this->getCurrentLineNumber()->shouldBe(2);
     }
 
-    function it_cannot_increment_current_line_number_with_invalid_number()
+    function it_cannot_increment_current_line_number_with_invalid_number(): void
     {
         $exception = '\Gnugat\Redaktilo\Exception\InvalidLineNumberException';
 
         $this->setCurrentLineNumber(1);
         $lastLineNumber = count($this->lines) - 1;
 
-        $this->shouldThrow($exception)->duringIncrementCurrentLineNumber('toto');
         $this->shouldThrow($exception)->duringIncrementCurrentLineNumber(-1);
         $this->shouldThrow($exception)->duringIncrementCurrentLineNumber(4423);
         $this->shouldThrow($exception)->duringIncrementCurrentLineNumber($lastLineNumber);
     }
 
-    function it_decrements_current_line_number()
+    function it_decrements_current_line_number(): void
     {
         $this->setCurrentLineNumber(3);
         $this->decrementCurrentLineNumber(2);
@@ -149,20 +147,30 @@ class TextSpec extends ObjectBehavior
         $this->getCurrentLineNumber()->shouldBe(1);
     }
 
-    function it_cannot_decrement_current_line_number_with_invalid_number()
+    function it_cannot_decrement_current_line_number_with_invalid_number(): void
     {
         $exception = '\Gnugat\Redaktilo\Exception\InvalidLineNumberException';
 
         $lastLineNumber = count($this->lines) - 1;
         $this->setCurrentLineNumber($lastLineNumber - 1);
 
-        $this->shouldThrow($exception)->duringDecrementCurrentLineNumber('toto');
         $this->shouldThrow($exception)->duringDecrementCurrentLineNumber(-1);
         $this->shouldThrow($exception)->duringDecrementCurrentLineNumber(4423);
         $this->shouldThrow($exception)->duringDecrementCurrentLineNumber($lastLineNumber);
     }
 
-    function it_can_loop_over_lines()
+    function it_only_accepts_integers_as_line_numbers(): void
+    {
+        $line = 'I came here to learn how to fly an aeroplane';
+
+        $this->shouldThrow(\TypeError::class)->duringSetCurrentLineNumber('toto');
+        $this->shouldThrow(\TypeError::class)->duringSetLine($line, 'toto');
+        $this->shouldThrow(\TypeError::class)->duringGetLine('toto');
+        $this->shouldThrow(\TypeError::class)->duringIncrementCurrentLineNumber('toto');
+        $this->shouldThrow(\TypeError::class)->duringDecrementCurrentLineNumber('toto');
+    }
+
+    function it_can_loop_over_lines(): void
     {
         $i = 0;
         $lines = $this->lines;

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -23,31 +25,18 @@ use Symfony\Component\Filesystem\Filesystem as SymfonyFilesystem;
  */
 class Filesystem
 {
-    /** @var SymfonyFilesystem */
-    private $symfonyFilesystem;
-
-    /** @var ContentFactory */
-    private $contentFactory;
-
     public function __construct(
-        SymfonyFilesystem $symfonyFilesystem,
-        ?ContentFactory $contentFactory = null,
+        private SymfonyFilesystem $symfonyFilesystem,
+        private ContentFactory $contentFactory,
     ) {
-        $this->symfonyFilesystem = $symfonyFilesystem;
-        // @deprecated 1.3 ContentFactory becomes mandatory
-        $this->contentFactory = $contentFactory ?: new ContentFactory();
     }
 
     /**
      * Makes a File out of an existing file.
      *
-     * @param string $filename
-     *
-     * @return File
-     *
      * @throws FileNotFoundException
      */
-    public function open($filename)
+    public function open(string $filename): File
     {
         if (!$this->exists($filename) || false === $content = file_get_contents($filename)) {
             throw new FileNotFoundException($filename);
@@ -61,13 +50,9 @@ class Filesystem
      *
      * @see exists()
      *
-     * @param string $filename
-     *
-     * @return File
-     *
      * @throws IOException if the path isn't accessible
      */
-    public function create($filename)
+    public function create(string $filename): File
     {
         if ($this->exists($filename)) {
             $message = sprintf('Failed to create "%s" because its path is not accessible.', $filename);
@@ -78,7 +63,7 @@ class Filesystem
         return $this->makeFile($filename, '');
     }
 
-    private function makeFile($filename, $content)
+    private function makeFile(string $filename, string $content): File
     {
         $file = File::fromString($content);
         $file->setFilename($filename);
@@ -90,12 +75,8 @@ class Filesystem
      * Possible reasons of failure:
      * + path doesn't exists
      * + path isn't accessible.
-     *
-     * @param string $filename
-     *
-     * @return bool
      */
-    public function exists($filename)
+    public function exists(string $filename): bool
     {
         return file_exists($filename);
     }
@@ -103,9 +84,10 @@ class Filesystem
     /**
      * Atomically writes the given File's content on the actual file.
      *
-     * @throws IOException if the file cannot be written to
+     * @throws IOException              if the file cannot be written to
+     * @throws NoFilenameGivenException if the file has no filename
      */
-    public function write(File $file)
+    public function write(File $file): void
     {
         $filename = $file->getFilename();
         if (null === $filename) {

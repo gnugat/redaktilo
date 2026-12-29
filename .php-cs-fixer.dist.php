@@ -38,6 +38,9 @@ return (new PhpCsFixer\Config())
         '@Symfony' => true,
         '@PHP8x0Migration' => true,
 
+        // Risky rule (it changes how scalar arguments are converted), hence `setRiskyAllowed`
+        'declare_strict_types' => true,
+
         // [Symfony] defaults to `['arrays']`, we add `arguments` and `parameters` (PHP 8.0)
         'trailing_comma_in_multiline' => ['elements' => ['arrays', 'arguments', 'parameters']],
 
@@ -46,6 +49,7 @@ return (new PhpCsFixer\Config())
         // We exclude `const` because we support PHP 8.0 (const visibility is optional)
         'modifier_keywords' => ['elements' => ['property']],
     ])
+    ->setRiskyAllowed(true)
     ->setUsingCache(true)
     ->setFinder($finder)
 ;

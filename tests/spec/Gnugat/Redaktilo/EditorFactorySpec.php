@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -15,12 +17,12 @@ use PhpSpec\ObjectBehavior;
 
 class EditorFactorySpec extends ObjectBehavior
 {
-    function it_creates_default_editor_instances()
+    function it_creates_default_editor_instances(): void
     {
         $this->createEditor()->shouldReturnAnInstanceOf('Gnugat\Redaktilo\Editor');
     }
 
-    function it_creates_builders()
+    function it_creates_builders(): void
     {
         $this->createBuilder()->shouldReturnAnInstanceOf('Gnugat\Redaktilo\Service\EditorBuilder');
     }

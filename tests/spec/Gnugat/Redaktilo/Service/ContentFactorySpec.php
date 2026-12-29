@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -18,12 +20,12 @@ class ContentFactorySpec extends ObjectBehavior
 {
     private $editor;
 
-    function let()
+    function let(): void
     {
         $this->editor = EditorFactory::createEditor();
     }
 
-    function it_creates_content_from_text()
+    function it_creates_content_from_text(): void
     {
         $filename = __DIR__.'/../../../../fixtures/sources/life-of-brian.txt';
         $expectedContent = file_get_contents($filename);

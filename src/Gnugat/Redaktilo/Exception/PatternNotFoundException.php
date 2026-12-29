@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -22,11 +24,13 @@ use Gnugat\Redaktilo\Text;
  */
 class PatternNotFoundException extends \RuntimeException implements Exception
 {
-    public function __construct(private $pattern, private Text $text)
-    {
+    public function __construct(
+        private mixed $pattern,
+        private Text $text,
+    ) {
         $patternMessage = 'given pattern';
         if (is_string($this->pattern) || is_int($this->pattern)) {
-            $patternMessage .= ' "'.strval($this->pattern).'"';
+            $patternMessage .= ' "'.$this->pattern.'"';
         }
         $textMessage = 'the given text';
         if ($this->text instanceof File) {
@@ -38,13 +42,12 @@ class PatternNotFoundException extends \RuntimeException implements Exception
         parent::__construct($message);
     }
 
-    public function getPattern()
+    public function getPattern(): mixed
     {
         return $this->pattern;
     }
 
-    /** @return Text */
-    public function getText()
+    public function getText(): Text
     {
         return $this->text;
     }

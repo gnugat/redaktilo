@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -18,7 +20,7 @@ use Gnugat\Redaktilo\Text;
  */
 abstract class LineSearchStrategy implements SearchStrategy
 {
-    public function findAbove(Text $text, $pattern, $location = null)
+    public function findAbove(Text $text, mixed $pattern, ?int $location = null): int|false
     {
         $location ??= $text->getCurrentLineNumber();
         $lines = $text->getLines();
@@ -28,7 +30,7 @@ abstract class LineSearchStrategy implements SearchStrategy
         return $this->findIn($reversedAboveLines, $pattern);
     }
 
-    public function findBelow(Text $text, $pattern, $location = null)
+    public function findBelow(Text $text, mixed $pattern, ?int $location = null): int|false
     {
         $location = ($location ?? $text->getCurrentLineNumber()) + 1;
         $lines = $text->getLines();
@@ -37,5 +39,8 @@ abstract class LineSearchStrategy implements SearchStrategy
         return $this->findIn($belowLines, $pattern);
     }
 
-    abstract protected function findIn(array $lines, $pattern);
+    /**
+     * @param array<int, string> $lines
+     */
+    abstract protected function findIn(array $lines, mixed $pattern): int|false;
 }

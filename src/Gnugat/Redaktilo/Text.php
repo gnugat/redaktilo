@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -12,7 +14,6 @@
 namespace Gnugat\Redaktilo;
 
 use Gnugat\Redaktilo\Exception\DifferentLineBreaksFoundException;
-use Gnugat\Redaktilo\Exception\InvalidArgumentException;
 use Gnugat\Redaktilo\Exception\InvalidLineNumberException;
 use Gnugat\Redaktilo\Util\StringUtil;
 
@@ -27,33 +28,27 @@ use Gnugat\Redaktilo\Util\StringUtil;
  */
 class Text
 {
-    /** @var array */
-    protected $lines;
+    /** @var array<int, string> */
+    protected array $lines;
 
-    /** @var int */
-    protected $length;
+    protected int $length;
 
-    /** @var string */
-    protected $lineBreak;
-
-    /** @var int */
-    protected $currentLineNumber = 0;
+    protected int $currentLineNumber = 0;
 
     /**
-     * @param string $lineBreak
+     * @param array<int, string> $lines
      */
-    protected function __construct(array $lines, $lineBreak = PHP_EOL)
-    {
+    protected function __construct(
+        array $lines,
+        protected string $lineBreak = PHP_EOL,
+    ) {
         $this->setLines($lines);
-        $this->lineBreak = $lineBreak;
     }
 
     /**
      * Creates a Text instance from a string.
-     *
-     * @return static
      */
-    public static function fromString($string)
+    public static function fromString(string $string): static
     {
         try {
             $lineBreak = StringUtil::detectLineBreak($string);
@@ -69,101 +64,85 @@ class Text
     /**
      * Creates a Text instance from an array of lines.
      *
-     * @param string $lineBreak
-     *
-     * @return static
+     * @param array<int, string> $lines
      */
-    public static function fromArray(array $lines, $lineBreak = PHP_EOL)
+    public static function fromArray(array $lines, string $lineBreak = PHP_EOL): static
     {
         return new static($lines, $lineBreak);
     }
 
     /**
-     * @return array
+     * @return array<int, string>
      *
      * @api
      */
-    public function getLines()
+    public function getLines(): array
     {
         return $this->lines;
     }
 
     /**
+     * @param array<int, string> $lines
+     *
      * @api
      */
-    public function setLines(array $lines)
+    public function setLines(array $lines): void
     {
         $this->lines = $lines;
         $this->length = count($lines);
     }
 
     /**
-     * @return int
-     *
      * @api
      */
-    public function getLength()
+    public function getLength(): int
     {
         return $this->length;
     }
 
     /**
-     * @return string
-     *
      * @api
      */
-    public function getLineBreak()
+    public function getLineBreak(): string
     {
         return $this->lineBreak;
     }
 
     /**
-     * @param string $lineBreak
-     *
      * @api
      */
-    public function setLineBreak($lineBreak)
+    public function setLineBreak(string $lineBreak): void
     {
         $this->lineBreak = $lineBreak;
     }
 
     /**
-     * @return int
-     *
      * @api
      */
-    public function getCurrentLineNumber()
+    public function getCurrentLineNumber(): int
     {
         return $this->currentLineNumber;
     }
 
     /**
-     * @param int $lineNumber
-     *
-     * @throws InvalidLineNumberException if $lineNumber is not an integer
      * @throws InvalidLineNumberException if $lineNumber is negative
      * @throws InvalidLineNumberException if $lineNumber is greater or equal than the number of lines
      *
      * @api
      */
-    public function setCurrentLineNumber($lineNumber)
+    public function setCurrentLineNumber(int $lineNumber): void
     {
         $this->checkIfLineNumberIsValid($lineNumber);
         $this->currentLineNumber = $lineNumber;
     }
 
     /**
-     * @param int $lineNumber
-     *
-     * @return string
-     *
-     * @throws InvalidLineNumberException if $lineNumber is not an integer
      * @throws InvalidLineNumberException if $lineNumber is negative
      * @throws InvalidLineNumberException if $lineNumber is greater or equal than the number of lines
      *
      * @api
      */
-    public function getLine($lineNumber = null)
+    public function getLine(?int $lineNumber = null): string
     {
         $lineNumber ??= $this->currentLineNumber;
         $this->checkIfLineNumberIsValid($lineNumber);
@@ -172,16 +151,12 @@ class Text
     }
 
     /**
-     * @param string $line
-     * @param int    $lineNumber
-     *
-     * @throws InvalidLineNumberException if $lineNumber is not an integer
      * @throws InvalidLineNumberException if $lineNumber is negative
      * @throws InvalidLineNumberException if $lineNumber is greater or equal than the number of lines
      *
      * @api
      */
-    public function setLine($line, $lineNumber = null)
+    public function setLine(string $line, ?int $lineNumber = null): void
     {
         $lineNumber ??= $this->currentLineNumber;
         $this->checkIfLineNumberIsValid($lineNumber);
@@ -190,34 +165,23 @@ class Text
 
     /**
      * Calls the given callback for each line in Text.
-     *
-     * @param callable $callback
-     *
-     * @throws InvalidArgumentException if $callback is not callable
      */
-    public function map($callback)
+    public function map(callable $callback): void
     {
-        if (!is_callable($callback)) {
-            throw new InvalidArgumentException('Callback has to be a valid callable, '.gettype($callback).' given.');
-        }
-
         for ($i = 0; $this->checkIfLineNumberIsValid($i, false); ++$i) {
             $this->setCurrentLineNumber($i);
-            call_user_func($callback, $this->getLine($i), $i, $this);
+            $callback($this->getLine($i), $i, $this);
         }
     }
 
     /**
-     * @param int $number
-     *
-     * @throws InvalidLineNumberException if $number is not an integer
      * @throws InvalidLineNumberException if $number is negative
      * @throws InvalidLineNumberException if $number is greater or equal than the length
      * @throws InvalidLineNumberException if the result would be greater or equal than the length
      *
      * @api
      */
-    public function incrementCurrentLineNumber($number)
+    public function incrementCurrentLineNumber(int $number): void
     {
         $this->checkIfLineNumberIsValid($number);
         $newCurrentLineNumber = $this->currentLineNumber + $number;
@@ -226,16 +190,13 @@ class Text
     }
 
     /**
-     * @param int $number
-     *
-     * @throws InvalidLineNumberException if $number is not an integer
      * @throws InvalidLineNumberException if $number is negative
      * @throws InvalidLineNumberException if $number is greater or equal than the length
      * @throws InvalidLineNumberException if the result would be negative
      *
      * @api
      */
-    public function decrementCurrentLineNumber($number)
+    public function decrementCurrentLineNumber(int $number): void
     {
         $this->checkIfLineNumberIsValid($number);
         $newCurrentLineNumber = $this->currentLineNumber - $number;
@@ -244,17 +205,12 @@ class Text
     }
 
     /**
-     * @param int $lineNumber
-     *
-     * @throws InvalidLineNumberException if $lineNumber is not an integer
      * @throws InvalidLineNumberException if $lineNumber is negative
      * @throws InvalidLineNumberException if $lineNumber is greater or equal than the length
      */
-    protected function checkIfLineNumberIsValid($lineNumber, $throw = true)
+    protected function checkIfLineNumberIsValid(int $lineNumber, bool $throw = true): bool
     {
-        if (!is_int($lineNumber)) {
-            $e = new InvalidLineNumberException($lineNumber, $this, 'The line number should be an integer');
-        } elseif ($lineNumber < 0) {
+        if ($lineNumber < 0) {
             $e = new InvalidLineNumberException($lineNumber, $this, 'The line number should be positive');
         } elseif ($lineNumber >= $this->length) {
             $e = new InvalidLineNumberException($lineNumber, $this, 'The line number should be strictly lower than the number of lines');

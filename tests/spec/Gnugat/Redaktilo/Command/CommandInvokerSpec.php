@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -16,7 +18,7 @@ use PhpSpec\ObjectBehavior;
 
 class CommandInvokerSpec extends ObjectBehavior
 {
-    function it_fails_when_the_command_is_not_supported(Command $command)
+    function it_fails_when_the_command_is_not_supported(Command $command): void
     {
         $name = 'test';
         $exception = '\Gnugat\Redaktilo\Exception\CommandNotFoundException';
@@ -28,7 +30,7 @@ class CommandInvokerSpec extends ObjectBehavior
         $this->shouldThrow($exception)->duringRun($name, $input);
     }
 
-    function it_executes_the_wanted_command(Command $command)
+    function it_executes_the_wanted_command(Command $command): void
     {
         $name = 'another-command';
         $input = [];

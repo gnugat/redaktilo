@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -12,6 +14,7 @@
 namespace Gnugat\Redaktilo\Util;
 
 use Gnugat\Redaktilo\Exception\DifferentLineBreaksFoundException;
+use Gnugat\Redaktilo\Exception\InvalidArgumentException;
 
 /**
  * @author Wouter J <wouter@wouterj.nl>
@@ -21,12 +24,25 @@ final class StringUtil
     const LINE_BREAK_OTHER = "\n";
     const LINE_BREAK_WINDOWS = "\r\n";
 
-    public static function breakIntoLines($string)
+    /**
+     * @return array<int, string>
+     *
+     * @throws InvalidArgumentException If the string cannot be broken into lines
+     */
+    public static function breakIntoLines(string $string): array
     {
-        return preg_split('/\R/', $string);
+        $lines = preg_split('/\R/', $string);
+        if (false === $lines) {
+            throw new InvalidArgumentException('Failed to break the string into lines: '.preg_last_error_msg());
+        }
+
+        return $lines;
     }
 
-    public static function detectLineBreak($string)
+    /**
+     * @throws DifferentLineBreaksFoundException If the string has both Unix and Windows line breaks
+     */
+    public static function detectLineBreak(string $string): string
     {
         $numberLineBreakWindows = substr_count($string, self::LINE_BREAK_WINDOWS);
         $numberLineBreakOther = substr_count($string, self::LINE_BREAK_OTHER) - $numberLineBreakWindows;

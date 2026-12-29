@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -25,7 +27,10 @@ class LineRemoveCommand implements Command
     ) {
     }
 
-    public function execute(array $input)
+    /**
+     * @param array<string, mixed> $input
+     */
+    public function execute(array $input): void
     {
         $text = $this->textSanitizer->sanitize($input);
         $location = $this->locationSanitizer->sanitize($input);
@@ -38,7 +43,7 @@ class LineRemoveCommand implements Command
         $text->setCurrentLineNumber($lineNumber);
     }
 
-    public function getName()
+    public function getName(): string
     {
         return 'remove';
     }

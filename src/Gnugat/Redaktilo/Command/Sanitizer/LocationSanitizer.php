@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -21,9 +23,11 @@ class LocationSanitizer implements InputSanitizer
     }
 
     /**
-     * @return int
+     * @param array<string, mixed> $input
+     *
+     * @throws InvalidLineNumberException If the location isn't a positive integer lower than the number of lines
      */
-    public function sanitize(array $input)
+    public function sanitize(array $input): int
     {
         $text = $this->textSanitizer->sanitize($input);
         $location = $input['location'] ?? null;

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -23,7 +25,7 @@ class FilesystemSpec extends ObjectBehavior
 
     private $fileCopier;
 
-    function let(SymfonyFilesystem $symfonyFilesystem)
+    function let(SymfonyFilesystem $symfonyFilesystem): void
     {
         $this->sourceFilename = __DIR__.'/../../../../fixtures/sources/copy-me.txt';
         $this->copyFilename = __DIR__.'/../../../../fixtures/copies/edit-me.txt';
@@ -34,7 +36,7 @@ class FilesystemSpec extends ObjectBehavior
         $this->beConstructedWith($symfonyFilesystem, $contentFactory);
     }
 
-    function it_opens_existing_files()
+    function it_opens_existing_files(): void
     {
         $this->fileCopier->copy($this->sourceFilename, $this->copyFilename, true);
 
@@ -43,7 +45,7 @@ class FilesystemSpec extends ObjectBehavior
         $file->shouldHaveType('Gnugat\Redaktilo\File');
     }
 
-    function it_cannot_open_new_files()
+    function it_cannot_open_new_files(): void
     {
         @unlink($this->copyFilename);
 
@@ -51,7 +53,7 @@ class FilesystemSpec extends ObjectBehavior
         $this->shouldThrow($exception)->duringOpen($this->copyFilename);
     }
 
-    function it_creates_new_files()
+    function it_creates_new_files(): void
     {
         @unlink($this->copyFilename);
 
@@ -60,7 +62,7 @@ class FilesystemSpec extends ObjectBehavior
         $file->shouldHaveType('Gnugat\Redaktilo\File');
     }
 
-    function it_cannot_create_existing_files()
+    function it_cannot_create_existing_files(): void
     {
         $this->fileCopier->copy($this->sourceFilename, $this->copyFilename, true);
 
@@ -68,7 +70,7 @@ class FilesystemSpec extends ObjectBehavior
         $this->shouldThrow($exception)->duringCreate($this->copyFilename);
     }
 
-    function it_detects_if_file_exists()
+    function it_detects_if_file_exists(): void
     {
         @unlink($this->copyFilename);
 
@@ -79,7 +81,7 @@ class FilesystemSpec extends ObjectBehavior
         $this->exists($this->copyFilename)->shouldBe(true);
     }
 
-    function it_writes_files(SymfonyFilesystem $symfonyFilesystem)
+    function it_writes_files(SymfonyFilesystem $symfonyFilesystem): void
     {
         $this->fileCopier->copy($this->sourceFilename, $this->copyFilename, true);
         $content = file_get_contents($this->copyFilename);

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -20,15 +22,13 @@ use PHPUnit\Framework\Constraint\IsEqual;
 
 class EditorBuilderSpec extends ObjectBehavior
 {
-    function it_can_build_the_default_editor()
+    function it_can_build_the_default_editor(): void
     {
         $editor = $this->getEditor();
 
         $editor->shouldBeAnInstanceOf('Gnugat\Redaktilo\Editor');
 
         $editor->shouldHaveSearchStrategies([
-            'Gnugat\Redaktilo\Search\PhpSearchStrategy',
-            'Gnugat\Redaktilo\Search\LineNumberSearchStrategy',
             'Gnugat\Redaktilo\Search\LineRegexSearchStrategy',
             'Gnugat\Redaktilo\Search\SameSearchStrategy',
         ]);
@@ -42,17 +42,17 @@ class EditorBuilderSpec extends ObjectBehavior
         ]);
     }
 
-    function it_can_have_custom_search_strategies(SearchStrategy $searchStrategy)
+    function it_can_have_custom_search_strategies(SearchStrategy $searchStrategy): void
     {
         $editor = $this
             ->addSearchStrategy($searchStrategy)
             ->getEditor();
 
         $editor->shouldBeAnInstanceOf('Gnugat\Redaktilo\Editor');
-        $editor->shouldHaveSearchStrategiesCount(5);
+        $editor->shouldHaveSearchStrategiesCount(3);
     }
 
-    function it_can_have_a_custom_search_engine(SearchEngine $searchEngine)
+    function it_can_have_a_custom_search_engine(SearchEngine $searchEngine): void
     {
         $editor = $this
             ->setSearchEngine($searchEngine)
@@ -62,7 +62,7 @@ class EditorBuilderSpec extends ObjectBehavior
         expect(static::readProperty($editor->getWrappedObject(), 'searchEngine'))->toBe($searchEngine);
     }
 
-    function it_can_have_custom_commands(Command $command)
+    function it_can_have_custom_commands(Command $command): void
     {
         $command->getName()->willReturn('custom-command');
 
@@ -74,7 +74,7 @@ class EditorBuilderSpec extends ObjectBehavior
         $editor->shouldHaveCommandCount(6);
     }
 
-    function it_can_have_a_custom_command_invoker(CommandInvoker $commandInvoker)
+    function it_can_have_a_custom_command_invoker(CommandInvoker $commandInvoker): void
     {
         $editor = $this
             ->setCommandInvoker($commandInvoker)

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -25,23 +27,16 @@ interface SearchStrategy
      * top of the Text.
      * If no line number is given, the current line number of the text is used.
      * If the pattern doesn't match anything, returns false.
-     *
-     * @param int $location
      */
-    public function findAbove(Text $text, $pattern, $location = null);
+    public function findAbove(Text $text, mixed $pattern, ?int $location = null): int|false;
 
     /**
      * Looks for the given pattern from the given line number ($location) to the
      * bottom of the Text.
      * If no line number is given, the current line number of the text is used.
      * If the pattern doesn't match anything, returns false.
-     *
-     * @param int $location
      */
-    public function findBelow(Text $text, $pattern, $location = null);
+    public function findBelow(Text $text, mixed $pattern, ?int $location = null): int|false;
 
-    /**
-     * @return bool
-     */
-    public function supports($pattern);
+    public function supports(mixed $pattern): bool;
 }

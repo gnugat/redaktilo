@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -19,7 +21,7 @@ class LocationSanitizerSpec extends ObjectBehavior
 {
     const LINE_NUMBER = 42;
 
-    function let(TextSanitizer $textSanitizer, Text $text)
+    function let(TextSanitizer $textSanitizer, Text $text): void
     {
         $text->getCurrentLineNumber()->willReturn(self::LINE_NUMBER);
         $text->getLength()->willReturn(50);
@@ -27,7 +29,7 @@ class LocationSanitizerSpec extends ObjectBehavior
         $this->beConstructedWith($textSanitizer);
     }
 
-    function it_uses_current_line_if_no_location_is_given(TextSanitizer $textSanitizer, Text $text)
+    function it_uses_current_line_if_no_location_is_given(TextSanitizer $textSanitizer, Text $text): void
     {
         $input = [
             'text' => $text,
@@ -37,7 +39,7 @@ class LocationSanitizerSpec extends ObjectBehavior
         $this->sanitize($input)->shouldReturn(self::LINE_NUMBER);
     }
 
-    function it_fails_when_the_line_number_is_invalid(TextSanitizer $textSanitizer, Text $text)
+    function it_fails_when_the_line_number_is_invalid(TextSanitizer $textSanitizer, Text $text): void
     {
         $exception = '\Gnugat\Redaktilo\Exception\InvalidLineNumberException';
 

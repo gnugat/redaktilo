@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -25,7 +27,7 @@ class LineReplaceAllCommandSpec extends ObjectBehavior
 
     private $contentFactory;
 
-    function let()
+    function let(): void
     {
         $this->contentFactory = new ContentFactory();
         $textSanitizer = new TextSanitizer();
@@ -33,12 +35,12 @@ class LineReplaceAllCommandSpec extends ObjectBehavior
         $this->beConstructedWith($this->contentFactory, $textSanitizer);
     }
 
-    function it_is_a_command()
+    function it_is_a_command(): void
     {
         $this->shouldImplement('Gnugat\Redaktilo\Command\Command');
     }
 
-    function it_replaces_all_occurences()
+    function it_replaces_all_occurences(): void
     {
         $editor = EditorFactory::createEditor();
         $filename = __DIR__.'/../../../../fixtures/sources/life-of-brian.txt';
@@ -57,11 +59,11 @@ class LineReplaceAllCommandSpec extends ObjectBehavior
         expect($actualContent)->toBe($expectedContent);
     }
 
-    function it_fails_when_the_pattern_is_not_a_valid_regular_expression()
+    function it_fails_when_the_pattern_is_not_a_valid_regular_expression(): void
     {
         $text = Text::fromString("Egg\nBacon");
 
-        set_error_handler(fn () => true); // Ignores the warning triggered by preg_replace
+        set_error_handler(fn (): bool => true); // Ignores the warning triggered by preg_replace
         try {
             $this->shouldThrow(InvalidArgumentException::class)->duringExecute([
                 'text' => $text,

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -19,25 +21,20 @@ namespace Gnugat\Redaktilo;
  */
 class File extends Text
 {
-    /** @var string|null */
-    private $filename;
+    private ?string $filename = null;
 
     /**
-     * @return string|null
-     *
      * @api
      */
-    public function getFilename()
+    public function getFilename(): ?string
     {
         return $this->filename;
     }
 
     /**
-     * @param string $filename
-     *
      * @api
      */
-    public function setFilename($filename)
+    public function setFilename(string $filename): void
     {
         $this->filename = $filename;
     }

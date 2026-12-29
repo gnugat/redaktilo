@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -37,7 +39,7 @@ class DocumentationReformattingTest extends TestCase
         $this->expectedPath = $expectationFilename;
     }
 
-    public function testItRemovesCommandDollarSigns()
+    public function testItRemovesCommandDollarSigns(): void
     {
         $editor = EditorFactory::createEditor();
         $file = $editor->open($this->originalPath);

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -16,18 +18,17 @@ namespace Gnugat\Redaktilo\Search;
  */
 class SameSearchStrategy extends LineSearchStrategy
 {
-    protected function findIn(array $lines, $pattern)
+    protected function findIn(array $lines, mixed $pattern): int|false
     {
         return array_search($pattern, $lines, true);
     }
 
-    public function supports($pattern)
+    public function supports(mixed $pattern): bool
     {
         if (!is_string($pattern)) {
             return false;
         }
-        $hasNoLineBreak = (!str_contains($pattern, "\n"));
 
-        return $hasNoLineBreak;
+        return !str_contains($pattern, "\n");
     }
 }

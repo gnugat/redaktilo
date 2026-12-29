@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -19,32 +21,26 @@ use Gnugat\Redaktilo\Exception\NotSupportedException;
 class SearchEngine
 {
     /** @var SearchStrategy[][] */
-    private $searchStrategies = [];
+    private array $searchStrategies = [];
 
-    /** @var bool */
-    private $isSorted = false;
+    private bool $isSorted = false;
 
-    /**
-     * @param int $priority
-     */
-    public function registerStrategy(SearchStrategy $searchStrategy, $priority = 0)
+    public function registerStrategy(SearchStrategy $searchStrategy, int $priority = 0): void
     {
         $this->searchStrategies[$priority][] = $searchStrategy;
         $this->isSorted = false;
     }
 
     /**
-     * @return SearchStrategy
-     *
      * @throws NotSupportedException If the pattern isn't supported by any registered strategy
      */
-    public function resolve($pattern)
+    public function resolve(mixed $pattern): SearchStrategy
     {
         if (!$this->isSorted) {
             $this->sortStrategies();
         }
 
-        foreach ($this->searchStrategies as $priority => $searchStrategies) {
+        foreach ($this->searchStrategies as $searchStrategies) {
             foreach ($searchStrategies as $searchStrategy) {
                 if ($searchStrategy->supports($pattern)) {
                     return $searchStrategy;
@@ -58,7 +54,7 @@ class SearchEngine
     /**
      * Sort registered strategies according to their priority.
      */
-    private function sortStrategies()
+    private function sortStrategies(): void
     {
         krsort($this->searchStrategies);
         $this->isSorted = true;

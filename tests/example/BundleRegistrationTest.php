@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -40,7 +42,7 @@ class BundleRegistrationTest extends TestCase
         $this->editor = EditorFactory::createEditor();
     }
 
-    public function testItRegistersBundleInSymfonyApplication()
+    public function testItRegistersBundleInSymfonyApplication(): void
     {
         $appKernel = $this->editor->open($this->appKernelPath);
         $this->editor->jumpBelow($appKernel, '        );');
@@ -53,7 +55,7 @@ class BundleRegistrationTest extends TestCase
         $this->assertSame($expected, $actual);
     }
 
-    public function testItDetectsBundlePresence()
+    public function testItDetectsBundlePresence(): void
     {
         $file = $this->editor->open($this->expectedAppKernelPath);
 
@@ -62,7 +64,7 @@ class BundleRegistrationTest extends TestCase
         $this->assertTrue($isBundlePresent);
     }
 
-    public function testItDetectsBundleAbsence()
+    public function testItDetectsBundleAbsence(): void
     {
         $file = $this->editor->open($this->appKernelPath);
 
