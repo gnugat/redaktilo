@@ -13,7 +13,9 @@ namespace spec\Gnugat\Redaktilo\Command;
 
 use Gnugat\Redaktilo\Command\Sanitizer\TextSanitizer;
 use Gnugat\Redaktilo\EditorFactory;
+use Gnugat\Redaktilo\Exception\InvalidArgumentException;
 use Gnugat\Redaktilo\Service\ContentFactory;
+use Gnugat\Redaktilo\Text;
 use PhpSpec\ObjectBehavior;
 
 class LineReplaceAllCommandSpec extends ObjectBehavior
@@ -53,5 +55,23 @@ class LineReplaceAllCommandSpec extends ObjectBehavior
 
         $actualContent = $this->contentFactory->make($text);
         expect($actualContent)->toBe($expectedContent);
+    }
+
+    function it_fails_when_the_pattern_is_not_a_valid_regular_expression()
+    {
+        $text = Text::fromString("Egg\nBacon");
+
+        set_error_handler(fn () => true); // Ignores the warning triggered by preg_replace
+        try {
+            $this->shouldThrow(InvalidArgumentException::class)->duringExecute([
+                'text' => $text,
+                'pattern' => '/*/',
+                'replacement' => self::REPLACEMENT,
+            ]);
+        } finally {
+            restore_error_handler();
+        }
+
+        expect($text->getLines())->toBe(['Egg', 'Bacon']);
     }
 }
