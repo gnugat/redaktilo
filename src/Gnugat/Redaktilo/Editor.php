@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -44,16 +46,11 @@ class Editor
     /**
      * By default opens existing files only, but can be forced to create new ones.
      *
-     * @param string $filename
-     * @param bool   $force
-     *
-     * @return File
-     *
-     * @throws \Symfony\Component\Filesystem\Exception\FileNotFoundException if the file hasn't be found
+     * @throws Exception\FileNotFoundException If the file hasn't been found
      *
      * @api
      */
-    public function open($filename, $force = false)
+    public function open(string $filename, bool $force = false): File
     {
         if (!$this->filesystem->exists($filename) && $force) {
             return $this->filesystem->create($filename);
@@ -66,11 +63,12 @@ class Editor
      * File changes are made in memory only, until this methods actually applies
      * them on the filesystem.
      *
-     * @throws \Symfony\Component\Filesystem\Exception\IOException if the file cannot be written to
+     * @throws Exception\IOException              If the file cannot be written to
+     * @throws Exception\NoFilenameGivenException If the file has no filename
      *
      * @api
      */
-    public function save(File $file, $filename = null)
+    public function save(File $file, ?string $filename = null): void
     {
         if (null !== $filename) {
             $file->setFilename($filename);
@@ -83,14 +81,12 @@ class Editor
      * Searches the given pattern in the Text above the current line.
      * If the pattern is found, the current line is set to it.
      *
-     * @param int $location
-     *
      * @throws PatternNotFoundException        If the pattern hasn't been found
      * @throws Exception\NotSupportedException If the given pattern isn't supported by any registered strategy
      *
      * @api
      */
-    public function jumpAbove(Text $text, $pattern, $location = null)
+    public function jumpAbove(Text $text, mixed $pattern, ?int $location = null): void
     {
         $searchStrategy = $this->searchEngine->resolve($pattern);
         $foundLineNumber = $searchStrategy->findAbove($text, $pattern, $location);
@@ -105,14 +101,12 @@ class Editor
      * Searches the given pattern in the Text below the current line.
      * If the pattern is found, the current line is set to it.
      *
-     * @param int $location
-     *
      * @throws PatternNotFoundException        If the pattern hasn't been found
      * @throws Exception\NotSupportedException If the given pattern isn't supported by any registered strategy
      *
      * @api
      */
-    public function jumpBelow(Text $text, $pattern, $location = null)
+    public function jumpBelow(Text $text, mixed $pattern, ?int $location = null): void
     {
         $searchStrategy = $this->searchEngine->resolve($pattern);
         $foundLineNumber = $searchStrategy->findBelow($text, $pattern, $location);
@@ -127,15 +121,11 @@ class Editor
      * Checks the presence of the given pattern in the Text above the current
      * line.
      *
-     * @param int $location
-     *
-     * @return bool
-     *
      * @throws Exception\NotSupportedException If the given pattern isn't supported by any registered strategy
      *
      * @api
      */
-    public function hasAbove(Text $text, $pattern, $location = null)
+    public function hasAbove(Text $text, mixed $pattern, ?int $location = null): bool
     {
         $searchStrategy = $this->searchEngine->resolve($pattern);
         $foundLineNumber = $searchStrategy->findAbove($text, $pattern, $location);
@@ -147,15 +137,11 @@ class Editor
      * Checks the presence of the given pattern in the Text below the current
      * line.
      *
-     * @param int $location
-     *
-     * @return bool
-     *
      * @throws Exception\NotSupportedException If the given pattern isn't supported by any registered strategy
      *
      * @api
      */
-    public function hasBelow(Text $text, $pattern, $location = null)
+    public function hasBelow(Text $text, mixed $pattern, ?int $location = null): bool
     {
         $searchStrategy = $this->searchEngine->resolve($pattern);
         $foundLineNumber = $searchStrategy->findBelow($text, $pattern, $location);
@@ -168,12 +154,9 @@ class Editor
      * (or above the current one if none provided).
      * Note: the current line is then set to the new one.
      *
-     * @param string $addition
-     * @param int    $location
-     *
      * @api
      */
-    public function insertAbove(Text $text, $addition, $location = null)
+    public function insertAbove(Text $text, string $addition, ?int $location = null): void
     {
         $input = [
             'text' => $text,
@@ -188,12 +171,9 @@ class Editor
      * (or below the current one if none provided).
      * Note: the current line is then set to the new one.
      *
-     * @param string $addition
-     * @param int    $location
-     *
      * @api
      */
-    public function insertBelow(Text $text, $addition, $location = null)
+    public function insertBelow(Text $text, string $addition, ?int $location = null): void
     {
         $input = [
             'text' => $text,
@@ -205,14 +185,12 @@ class Editor
 
     /**
      * Replaces the line at the given line number
-     * (or at the current one if none provided) with the given replacement.
-     *
-     * @param string $replacement
-     * @param int    $location
+     * (or at the current one if none provided) with the line returned by the given
+     * replacement, which receives the original line.
      *
      * @api
      */
-    public function replace(Text $text, $replacement, $location = null)
+    public function replace(Text $text, callable $replacement, ?int $location = null): void
     {
         $input = [
             'text' => $text,
@@ -226,12 +204,9 @@ class Editor
      * Replaces all the occurences which match the given pattern with the given
      * replacement.
      *
-     * @param string $pattern
-     * @param string $replacement
-     *
      * @api
      */
-    public function replaceAll(Text $text, $pattern, $replacement)
+    public function replaceAll(Text $text, string $pattern, string $replacement): void
     {
         $input = [
             'text' => $text,
@@ -245,11 +220,9 @@ class Editor
      * Removes the line at the given location
      * (or at the current one if none provided).
      *
-     * @param int $location
-     *
      * @api
      */
-    public function remove(Text $text, $location = null)
+    public function remove(Text $text, ?int $location = null): void
     {
         $input = [
             'text' => $text,
@@ -261,13 +234,13 @@ class Editor
     /**
      * Provides access to the CommandInvoker.
      *
-     * @param string $name
+     * @param array<string, mixed> $input
      *
      * @throws Exception\CommandNotFoundException If the command isn't found in the CommandInvoker
      *
      * @api
      */
-    public function run($name, array $input)
+    public function run(string $name, array $input): void
     {
         $this->commandInvoker->run($name, $input);
     }

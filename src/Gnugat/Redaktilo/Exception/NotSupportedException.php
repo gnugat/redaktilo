@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -11,6 +13,8 @@
 
 namespace Gnugat\Redaktilo\Exception;
 
+use Gnugat\Redaktilo\Search\SearchStrategy;
+
 /**
  * Thrown if the pattern given to SearchEngine isn't supported by any of its
  * registered strategies.
@@ -19,11 +23,16 @@ namespace Gnugat\Redaktilo\Exception;
  */
 class NotSupportedException extends \LogicException implements Exception
 {
-    public function __construct(private $pattern, private array $searchStrategies)
-    {
+    /**
+     * @param SearchStrategy[][] $searchStrategies
+     */
+    public function __construct(
+        private mixed $pattern,
+        private array $searchStrategies,
+    ) {
         $patternMessage = 'given pattern';
         if (is_string($this->pattern) || is_int($this->pattern)) {
-            $patternMessage .= ' "'.strval($this->pattern).'"';
+            $patternMessage .= ' "'.$this->pattern.'"';
         }
 
         $message = sprintf(
@@ -34,13 +43,13 @@ class NotSupportedException extends \LogicException implements Exception
         parent::__construct($message);
     }
 
-    public function getPattern()
+    public function getPattern(): mixed
     {
         return $this->pattern;
     }
 
-    /** @return array */
-    public function getSearchStrategies()
+    /** @return SearchStrategy[][] */
+    public function getSearchStrategies(): array
     {
         return $this->searchStrategies;
     }

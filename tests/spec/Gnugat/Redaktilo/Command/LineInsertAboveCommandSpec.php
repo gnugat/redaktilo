@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -23,7 +25,7 @@ class LineInsertAboveCommandSpec extends ObjectBehavior
 
     private $rootPath;
 
-    function let(TextSanitizer $textSanitizer, LocationSanitizer $locationSanitizer, Text $text)
+    function let(TextSanitizer $textSanitizer, LocationSanitizer $locationSanitizer, Text $text): void
     {
         $this->rootPath = __DIR__.'/../../../../../';
 
@@ -38,12 +40,12 @@ class LineInsertAboveCommandSpec extends ObjectBehavior
         );
     }
 
-    function it_is_a_command()
+    function it_is_a_command(): void
     {
         $this->shouldImplement('Gnugat\Redaktilo\Command\Command');
     }
 
-    function it_inserts_new_lines(TextSanitizer $textSanitizer, LocationSanitizer $locationSanitizer, Text $text)
+    function it_inserts_new_lines(TextSanitizer $textSanitizer, LocationSanitizer $locationSanitizer, Text $text): void
     {
         $expectedFilename = sprintf(self::EXPECTED_FILENAME, $this->rootPath);
         $expectedLines = file($expectedFilename, FILE_IGNORE_NEW_LINES);

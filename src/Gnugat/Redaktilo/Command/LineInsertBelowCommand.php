@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -25,7 +27,10 @@ class LineInsertBelowCommand implements Command
     ) {
     }
 
-    public function execute(array $input)
+    /**
+     * @param array<string, mixed> $input
+     */
+    public function execute(array $input): void
     {
         $text = $this->textSanitizer->sanitize($input);
         $location = 1 + $this->locationSanitizer->sanitize($input);
@@ -39,7 +44,7 @@ class LineInsertBelowCommand implements Command
         $text->setCurrentLineNumber($location);
     }
 
-    public function getName()
+    public function getName(): string
     {
         return 'insert_below';
     }

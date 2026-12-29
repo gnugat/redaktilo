@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -18,10 +20,7 @@ use Gnugat\Redaktilo\Text;
  */
 class ContentFactory
 {
-    /**
-     * @return string
-     */
-    public function make(Text $text)
+    public function make(Text $text): string
     {
         return implode($text->getLineBreak(), $text->getLines());
     }

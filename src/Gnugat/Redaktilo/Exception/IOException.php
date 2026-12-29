@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -18,17 +20,15 @@ namespace Gnugat\Redaktilo\Exception;
  */
 class IOException extends \RuntimeException implements Exception
 {
-    /**
-     * @param string $path
-     * @param string $message
-     */
-    public function __construct(private $path, $message, ?\Exception $previous = null)
-    {
+    public function __construct(
+        private string $path,
+        string $message,
+        ?\Throwable $previous = null,
+    ) {
         parent::__construct($message, 0, $previous);
     }
 
-    /** @return string */
-    public function getPath()
+    public function getPath(): string
     {
         return $this->path;
     }

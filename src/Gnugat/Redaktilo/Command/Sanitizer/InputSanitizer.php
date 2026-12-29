@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -18,5 +20,8 @@ namespace Gnugat\Redaktilo\Command\Sanitizer;
  */
 interface InputSanitizer
 {
-    public function sanitize(array $input);
+    /**
+     * @param array<string, mixed> $input
+     */
+    public function sanitize(array $input): mixed;
 }

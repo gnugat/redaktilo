@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -21,21 +23,17 @@ use Gnugat\Redaktilo\Service\EditorBuilder;
 final class EditorFactory
 {
     /**
-     * @return EditorBuilder
-     *
      * @api
      */
-    public static function createBuilder()
+    public static function createBuilder(): EditorBuilder
     {
         return new EditorBuilder();
     }
 
     /**
-     * @return Editor
-     *
      * @api
      */
-    public static function createEditor()
+    public static function createEditor(): Editor
     {
         return self::createBuilder()->getEditor();
     }

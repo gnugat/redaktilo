@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -19,19 +21,19 @@ use Gnugat\Redaktilo\Exception\CommandNotFoundException;
 class CommandInvoker
 {
     /** @var Command[] */
-    private $commands = [];
+    private array $commands = [];
 
-    public function addCommand(Command $command)
+    public function addCommand(Command $command): void
     {
         $this->commands[$command->getName()] = $command;
     }
 
     /**
-     * @param string $name
+     * @param array<string, mixed> $input
      *
      * @throws CommandNotFoundException
      */
-    public function run($name, array $input)
+    public function run(string $name, array $input): void
     {
         if (!isset($this->commands[$name])) {
             throw new CommandNotFoundException($name, $this->commands);

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -15,17 +17,17 @@ use PhpSpec\ObjectBehavior;
 
 class FileSpec extends ObjectBehavior
 {
-    function let()
+    function let(): void
     {
         $this->beConstructedThrough('fromString', ['Hello World']);
     }
 
-    function it_is_a_text()
+    function it_is_a_text(): void
     {
         $this->shouldBeAnInstanceOf('Gnugat\Redaktilo\Text');
     }
 
-    function it_can_have_a_filename()
+    function it_can_have_a_filename(): void
     {
         $this->setFilename('tmp/old.txt');
         $this->getFilename()->shouldBe('tmp/old.txt');

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -28,9 +30,11 @@ class LineReplaceAllCommand implements Command
     }
 
     /**
+     * @param array<string, mixed> $input
+     *
      * @throws InvalidArgumentException If the pattern isn't a valid regular expression
      */
-    public function execute(array $input)
+    public function execute(array $input): void
     {
         $text = $this->textSanitizer->sanitize($input);
         $pattern = $input['pattern'];
@@ -45,7 +49,7 @@ class LineReplaceAllCommand implements Command
         $text->setLines($replacedText->getLines());
     }
 
-    public function getName()
+    public function getName(): string
     {
         return 'replace_all';
     }

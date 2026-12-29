@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -27,9 +29,11 @@ class LineReplaceCommand implements Command
     }
 
     /**
+     * @param array<string, mixed> $input
+     *
      * @throws InvalidArgumentException If replacement isn't valid
      */
-    public function execute(array $input)
+    public function execute(array $input): void
     {
         $text = $this->textSanitizer->sanitize($input);
         $location = $this->locationSanitizer->sanitize($input);
@@ -45,7 +49,7 @@ class LineReplaceCommand implements Command
         $text->setCurrentLineNumber($location);
     }
 
-    public function getName()
+    public function getName(): string
     {
         return 'replace';
     }

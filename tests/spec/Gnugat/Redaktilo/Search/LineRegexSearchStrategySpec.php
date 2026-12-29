@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -18,7 +20,7 @@ class LineRegexSearchStrategySpec extends ObjectBehavior
 {
     const FILENAME = '%s/tests/fixtures/sources/life-of-brian.txt';
 
-    function let(Text $text)
+    function let(Text $text): void
     {
         $rootPath = __DIR__.'/../../../../..';
 
@@ -28,12 +30,12 @@ class LineRegexSearchStrategySpec extends ObjectBehavior
         $text->getLines()->willReturn($lines);
     }
 
-    function it_is_a_search_strategy()
+    function it_is_a_search_strategy(): void
     {
         $this->shouldImplement('Gnugat\Redaktilo\Search\SearchStrategy');
     }
 
-    function it_supports_lines_regex()
+    function it_supports_lines_regex(): void
     {
         $regexp = '#\.{3}Dickus\?#';
         $line = 'Sir Bedevere: Good. Now, why do witches burn?';
@@ -46,7 +48,7 @@ class LineRegexSearchStrategySpec extends ObjectBehavior
         $this->supports($lineNumber)->shouldBe(false);
     }
 
-    function it_finds_above_occurences(Text $text)
+    function it_finds_above_occurences(Text $text): void
     {
         $aboveLineRegex = '/\[A \w+ sniggers\]/';
         $aboveLineNumber = 1;
@@ -69,7 +71,7 @@ class LineRegexSearchStrategySpec extends ObjectBehavior
         $this->findAbove($text, $aboveLineRegex)->shouldBe($aboveLineNumber);
     }
 
-    function it_finds_below_occurences(Text $text)
+    function it_finds_below_occurences(Text $text): void
     {
         $aboveLineRegex = '/\[A \w+ sniggers\]/';
         $currentLineRegex = '/More sniggering/';
@@ -92,7 +94,7 @@ class LineRegexSearchStrategySpec extends ObjectBehavior
         $this->findBelow($text, $belowLineRegex)->shouldBe($belowLineNumber);
     }
 
-    function it_finds_relatively_to_the_first_line(Text $text)
+    function it_finds_relatively_to_the_first_line(Text $text): void
     {
         $pattern = '/\[Sniggering\]/';
         $lineNumber = 5;

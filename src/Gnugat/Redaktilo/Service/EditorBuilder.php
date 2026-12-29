@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -21,10 +23,7 @@ use Gnugat\Redaktilo\Command\LineReplaceCommand;
 use Gnugat\Redaktilo\Command\Sanitizer\LocationSanitizer;
 use Gnugat\Redaktilo\Command\Sanitizer\TextSanitizer;
 use Gnugat\Redaktilo\Editor;
-use Gnugat\Redaktilo\Search\LineNumberSearchStrategy;
 use Gnugat\Redaktilo\Search\LineRegexSearchStrategy;
-use Gnugat\Redaktilo\Search\Php\TokenBuilder;
-use Gnugat\Redaktilo\Search\PhpSearchStrategy;
 use Gnugat\Redaktilo\Search\SameSearchStrategy;
 use Gnugat\Redaktilo\Search\SearchEngine;
 use Gnugat\Redaktilo\Search\SearchStrategy;
@@ -35,178 +34,86 @@ use Symfony\Component\Filesystem\Filesystem as SymfonyFilesystem;
  */
 final class EditorBuilder
 {
-    /** @var TextToPhpConverter */
-    private $phpConverter;
-
-    /** @var SearchEngine|null */
-    private $searchEngine;
+    private ?SearchEngine $searchEngine = null;
 
     /** @var SearchStrategy[][] */
-    private $searchStrategies = [];
+    private array $searchStrategies = [];
 
-    /** @var CommandInvoker|null */
-    private $commandInvoker;
+    private ?CommandInvoker $commandInvoker = null;
 
     /** @var Command[] */
-    private $commands = [];
+    private array $commands = [];
 
-    /** @var Filesystem */
-    private $filesystem;
-
-    /** @var TextSanitizer */
-    private $textSanitizer;
-
-    /** @var LocationSanitizer */
-    private $locationSanitizer;
-
-    /** @var ContentFactory */
-    private $contentFactory;
-
-    /** @return TextToPhpConverter */
-    private function getPhpConverter()
+    public function getEditor(): Editor
     {
-        if ($this->phpConverter) {
-            return $this->phpConverter;
-        }
-        $tokenBuilder = new TokenBuilder();
+        $contentFactory = new ContentFactory();
 
-        return $this->phpConverter = new TextToPhpConverter($tokenBuilder);
-    }
-
-    /** @return SearchEngine */
-    private function getSearchEngine()
-    {
-        if ($this->searchEngine) {
-            return $this->searchEngine;
-        }
-
-        $engine = new SearchEngine();
-        $phpConverter = $this->getPhpConverter();
-
-        $engine->registerStrategy(new PhpSearchStrategy($phpConverter));
-        $engine->registerStrategy(new LineRegexSearchStrategy(), 20);
-        $engine->registerStrategy(new SameSearchStrategy(), 10);
-        $engine->registerStrategy(new LineNumberSearchStrategy());
-
-        foreach ($this->searchStrategies as $priority => $strategies) {
-            foreach ($strategies as $strategy) {
-                $engine->registerStrategy($strategy, $priority);
-            }
-        }
-
-        return $engine;
-    }
-
-    /** @return CommandInvoker */
-    private function getCommandInvoker()
-    {
-        if ($this->commandInvoker) {
-            return $this->commandInvoker;
-        }
-        $commandInvoker = new CommandInvoker();
-
-        $commandInvoker->addCommand(new LineInsertAboveCommand($this->getTextSanitizer(), $this->getLocationSanitizer()));
-        $commandInvoker->addCommand(new LineInsertBelowCommand($this->getTextSanitizer(), $this->getLocationSanitizer()));
-        $commandInvoker->addCommand(new LineReplaceAllCommand($this->getContentFactory(), $this->getTextSanitizer()));
-        $commandInvoker->addCommand(new LineReplaceCommand($this->getTextSanitizer(), $this->getLocationSanitizer()));
-        $commandInvoker->addCommand(new LineRemoveCommand($this->getTextSanitizer(), $this->getLocationSanitizer()));
-
-        foreach ($this->commands as $command) {
-            $commandInvoker->addCommand($command);
-        }
-
-        return $commandInvoker;
-    }
-
-    /** @return Filesystem */
-    private function getFilesystem()
-    {
-        if ($this->filesystem) {
-            return $this->filesystem;
-        }
-
-        return new Filesystem(new SymfonyFilesystem(), $this->getContentFactory());
-    }
-
-    /** @return Editor */
-    public function getEditor()
-    {
         return new Editor(
-            $this->getFilesystem(),
-            $this->getSearchEngine(),
-            $this->getCommandInvoker(),
+            new Filesystem(new SymfonyFilesystem(), $contentFactory),
+            $this->searchEngine ?? $this->createSearchEngine(),
+            $this->commandInvoker ?? $this->createCommandInvoker($contentFactory),
         );
     }
 
-    /**
-     * @param int $priority
-     *
-     * @return $this
-     */
-    public function addSearchStrategy(SearchStrategy $searchStrategy, $priority = 0)
+    public function addSearchStrategy(SearchStrategy $searchStrategy, int $priority = 0): self
     {
         $this->searchStrategies[$priority][] = $searchStrategy;
 
         return $this;
     }
 
-    /**
-     * @return $this
-     */
-    public function setSearchEngine(SearchEngine $searchEngine)
+    public function setSearchEngine(SearchEngine $searchEngine): self
     {
         $this->searchEngine = $searchEngine;
 
         return $this;
     }
 
-    /**
-     * @return $this
-     */
-    public function addCommand(Command $command)
+    public function addCommand(Command $command): self
     {
         $this->commands[] = $command;
 
         return $this;
     }
 
-    /**
-     * @return $this
-     */
-    public function setCommandInvoker(CommandInvoker $commandInvoker)
+    public function setCommandInvoker(CommandInvoker $commandInvoker): self
     {
         $this->commandInvoker = $commandInvoker;
 
         return $this;
     }
 
-    /** @return TextSanitizer */
-    private function getTextSanitizer()
+    private function createSearchEngine(): SearchEngine
     {
-        if ($this->textSanitizer) {
-            return $this->textSanitizer;
+        $searchEngine = new SearchEngine();
+        $searchEngine->registerStrategy(new LineRegexSearchStrategy(), 20);
+        $searchEngine->registerStrategy(new SameSearchStrategy(), 10);
+
+        foreach ($this->searchStrategies as $priority => $searchStrategies) {
+            foreach ($searchStrategies as $searchStrategy) {
+                $searchEngine->registerStrategy($searchStrategy, $priority);
+            }
         }
 
-        return $this->textSanitizer = new TextSanitizer();
+        return $searchEngine;
     }
 
-    /** @return LocationSanitizer */
-    private function getLocationSanitizer()
+    private function createCommandInvoker(ContentFactory $contentFactory): CommandInvoker
     {
-        if ($this->locationSanitizer) {
-            return $this->locationSanitizer;
+        $textSanitizer = new TextSanitizer();
+        $locationSanitizer = new LocationSanitizer($textSanitizer);
+
+        $commandInvoker = new CommandInvoker();
+        $commandInvoker->addCommand(new LineInsertAboveCommand($textSanitizer, $locationSanitizer));
+        $commandInvoker->addCommand(new LineInsertBelowCommand($textSanitizer, $locationSanitizer));
+        $commandInvoker->addCommand(new LineReplaceAllCommand($contentFactory, $textSanitizer));
+        $commandInvoker->addCommand(new LineReplaceCommand($textSanitizer, $locationSanitizer));
+        $commandInvoker->addCommand(new LineRemoveCommand($textSanitizer, $locationSanitizer));
+
+        foreach ($this->commands as $command) {
+            $commandInvoker->addCommand($command);
         }
 
-        return $this->locationSanitizer = new LocationSanitizer($this->getTextSanitizer());
-    }
-
-    /** @return ContentFactory */
-    private function getContentFactory()
-    {
-        if ($this->contentFactory) {
-            return $this->contentFactory;
-        }
-
-        return $this->contentFactory = new ContentFactory();
+        return $commandInvoker;
     }
 }

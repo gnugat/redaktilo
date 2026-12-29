@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -18,8 +20,10 @@ namespace Gnugat\Redaktilo\Command;
  */
 interface Command
 {
-    /** @return string */
-    public function getName();
+    public function getName(): string;
 
-    public function execute(array $input);
+    /**
+     * @param array<string, mixed> $input
+     */
+    public function execute(array $input): void;
 }

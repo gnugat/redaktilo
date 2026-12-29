@@ -40,7 +40,7 @@ You can also use the editor builder to customize some things of the editor:
 ```php
 // ...
 
-$editor = EditorFactory::createEditorBuilder()
+$editor = EditorFactory::createBuilder()
     // ... customize the build (more on this later)
     ->getEditor();
 ```
@@ -124,7 +124,7 @@ At last, you can also loop through all files using `Text#map()`:
 use Gnugat\Redaktilo\Text;
 
 // ...
-$montyMenu->map(function ($line, $lineNumber, Text $text) {
+$montyMenu->map(function (string $line, int $lineNumber, Text $text): void {
     // this callable is executed for each line in the file
 });
 ```
@@ -148,7 +148,7 @@ $text->setLine('Spam'); // Line 0 now contains 'Spam' instead of 'Bacon'
 >
 > ```php
 > // Will be passed the given or current line
-> $replace = function ($line) {
+> $replace = function (string $line): string {
 >     return strtoupper($line); // the line will be replaced by the returned value
 > };
 > $editor->replace($text, $replace, $location);

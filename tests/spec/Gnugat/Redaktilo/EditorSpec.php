@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -28,7 +30,7 @@ class EditorSpec extends ObjectBehavior
         Filesystem $filesystem,
         SearchEngine $searchEngine,
         CommandInvoker $commandInvoker,
-    ) {
+    ): void {
         $file->getFilename()->willReturn(self::FILENAME);
 
         $this->beConstructedWith(
@@ -38,7 +40,7 @@ class EditorSpec extends ObjectBehavior
         );
     }
 
-    function it_opens_existing_files(Filesystem $filesystem, File $file)
+    function it_opens_existing_files(Filesystem $filesystem, File $file): void
     {
         $filesystem->exists(self::FILENAME)->willReturn(true);
         $filesystem->open(self::FILENAME)->willReturn($file);
@@ -46,7 +48,7 @@ class EditorSpec extends ObjectBehavior
         $this->open(self::FILENAME)->shouldReturn($file);
     }
 
-    function it_cannot_open_new_files(Filesystem $filesystem, File $file)
+    function it_cannot_open_new_files(Filesystem $filesystem, File $file): void
     {
         $exception = new \Gnugat\Redaktilo\Exception\FileNotFoundException(
             self::FILENAME,
@@ -58,7 +60,7 @@ class EditorSpec extends ObjectBehavior
         $this->shouldThrow($exception)->duringOpen(self::FILENAME);
     }
 
-    function it_creates_new_files(Filesystem $filesystem, File $file)
+    function it_creates_new_files(Filesystem $filesystem, File $file): void
     {
         $filesystem->exists(self::FILENAME)->willReturn(false);
         $filesystem->create(self::FILENAME)->willReturn($file);
@@ -66,7 +68,7 @@ class EditorSpec extends ObjectBehavior
         $this->open(self::FILENAME, true);
     }
 
-    function it_saves_files(Filesystem $filesystem, File $file)
+    function it_saves_files(Filesystem $filesystem, File $file): void
     {
         $filesystem->write($file)->shouldBeCalled();
 
@@ -77,7 +79,7 @@ class EditorSpec extends ObjectBehavior
         SearchEngine $searchEngine,
         SearchStrategy $searchStrategy,
         Text $text,
-    ) {
+    ): void {
         $pattern = 'Nobody expects the Spanish Inquisition!';
         $foundLineNumber = 4423;
 
@@ -96,7 +98,7 @@ class EditorSpec extends ObjectBehavior
         SearchEngine $searchEngine,
         SearchStrategy $searchStrategy,
         Text $text,
-    ) {
+    ): void {
         $pattern = 'Nobody expects the Spanish Inquisition!';
         $foundLineNumber = 4423;
 
@@ -115,7 +117,7 @@ class EditorSpec extends ObjectBehavior
         SearchEngine $searchEngine,
         SearchStrategy $searchStrategy,
         Text $text,
-    ) {
+    ): void {
         $pattern = 'No one expects the Spanish inquisition!';
         $foundLineNumber = 42;
 
@@ -134,7 +136,7 @@ class EditorSpec extends ObjectBehavior
         SearchEngine $searchEngine,
         SearchStrategy $searchStrategy,
         Text $text,
-    ) {
+    ): void {
         $pattern = 'No one expects the Spanish inquisition!';
         $foundLineNumber = 42;
 
@@ -153,7 +155,7 @@ class EditorSpec extends ObjectBehavior
         SearchEngine $searchEngine,
         SearchStrategy $searchStrategy,
         Text $text,
-    ) {
+    ): void {
         $pattern = 'Nobody expects the Spanish Inquisition!';
         $foundLineNumber = 4423;
 
@@ -170,7 +172,7 @@ class EditorSpec extends ObjectBehavior
         SearchEngine $searchEngine,
         SearchStrategy $searchStrategy,
         Text $text,
-    ) {
+    ): void {
         $pattern = 'Nobody expects the Spanish Inquisition!';
         $foundLineNumber = 4423;
 
@@ -187,7 +189,7 @@ class EditorSpec extends ObjectBehavior
         SearchEngine $searchEngine,
         SearchStrategy $searchStrategy,
         Text $text,
-    ) {
+    ): void {
         $pattern = 'No one expects the Spanish inquisition!';
         $foundLineNumber = 42;
 
@@ -204,7 +206,7 @@ class EditorSpec extends ObjectBehavior
         SearchEngine $searchEngine,
         SearchStrategy $searchStrategy,
         Text $text,
-    ) {
+    ): void {
         $pattern = 'No one expects the Spanish inquisition!';
         $foundLineNumber = 42;
 
@@ -220,7 +222,7 @@ class EditorSpec extends ObjectBehavior
     function it_inserts_lines_above_the_current_one(
         CommandInvoker $commandInvoker,
         Text $text,
-    ) {
+    ): void {
         $addition = 'We are the knights who say Ni!';
         $input = [
             'text' => $text,
@@ -236,7 +238,7 @@ class EditorSpec extends ObjectBehavior
     function it_inserts_lines_above_the_given_one(
         CommandInvoker $commandInvoker,
         Text $text,
-    ) {
+    ): void {
         $lineNumber = 43;
         $addition = 'We are the knights who say Ni!';
         $input = [
@@ -253,7 +255,7 @@ class EditorSpec extends ObjectBehavior
     function it_inserts_lines_below_the_current_one(
         CommandInvoker $commandInvoker,
         Text $text,
-    ) {
+    ): void {
         $addition = 'We are the knights who say Ni!';
         $input = [
             'text' => $text,
@@ -269,7 +271,7 @@ class EditorSpec extends ObjectBehavior
     function it_inserts_lines_below_the_given_one(
         CommandInvoker $commandInvoker,
         Text $text,
-    ) {
+    ): void {
         $lineNumber = 43;
         $addition = 'We are the knights who say Ni!';
         $input = [
@@ -286,8 +288,8 @@ class EditorSpec extends ObjectBehavior
     function it_replaces_the_current_line(
         CommandInvoker $commandInvoker,
         Text $text,
-    ) {
-        $replacement = 'We are knights who say Ni!';
+    ): void {
+        $replacement = fn (string $line): string => 'We are knights who say Ni!';
         $input = [
             'text' => $text,
             'location' => null,
@@ -302,9 +304,9 @@ class EditorSpec extends ObjectBehavior
     function it_replaces_the_given_line(
         CommandInvoker $commandInvoker,
         Text $text,
-    ) {
+    ): void {
         $lineNumber = 43;
-        $replacement = 'We are knights who say Ni!';
+        $replacement = fn (string $line): string => 'We are knights who say Ni!';
         $input = [
             'text' => $text,
             'location' => $lineNumber,
@@ -319,7 +321,7 @@ class EditorSpec extends ObjectBehavior
     function it_replaces_all_occurences(
         CommandInvoker $commandInvoker,
         Text $text,
-    ) {
+    ): void {
         $pattern = '/*/';
         $replacement = 'Spam';
         $input = [
@@ -336,7 +338,7 @@ class EditorSpec extends ObjectBehavior
     function it_removes_the_current_line(
         CommandInvoker $commandInvoker,
         Text $text,
-    ) {
+    ): void {
         $input = [
             'text' => $text,
             'location' => null,
@@ -350,7 +352,7 @@ class EditorSpec extends ObjectBehavior
     function it_removes_the_given_line(
         CommandInvoker $commandInvoker,
         Text $text,
-    ) {
+    ): void {
         $lineNumber = 43;
         $input = [
             'text' => $text,
@@ -362,7 +364,7 @@ class EditorSpec extends ObjectBehavior
         $this->remove($text, $lineNumber);
     }
 
-    function it_runs_a_command(CommandInvoker $commandInvoker)
+    function it_runs_a_command(CommandInvoker $commandInvoker): void
     {
         $name = 'walk_in_a_silly_way';
         $input = [];

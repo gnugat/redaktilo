@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -37,7 +39,7 @@ class BundleRoutingTest extends TestCase
         $this->expectedConfigPath = $expectationFilename;
     }
 
-    public function testItAddsAnnotatedRoute()
+    public function testItAddsAnnotatedRoute(): void
     {
         $editor = EditorFactory::createEditor();
 

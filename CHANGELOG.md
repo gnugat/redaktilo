@@ -1,5 +1,18 @@
 # Changes between versions
 
+## 3.0.0: Type hints
+
+See [UPGRADE-3.0.md](UPGRADE-3.0.md) for the steps to migrate from 2.1.
+
+* added type hints to all arguments, properties and return values
+* added strict types to all files
+* removed `LineNumberSearchStrategy` and `PhpSearchStrategy` (deprecated in 1.7), with `Token`, `TokenBuilder` and `TextToPhpConverter`
+* made the `ContentFactory` argument mandatory in `Filesystem`
+
+Also:
+
+* raised PHPStan from level 0 to 8
+
 ## 2.1.2: Invalid patterns
 
 * fixed `Editor#replaceAll()` removing all the lines when the pattern isn't a valid regular expression, it now throws an `InvalidArgumentException`

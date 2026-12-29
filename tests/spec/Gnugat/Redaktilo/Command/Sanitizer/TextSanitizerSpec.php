@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -17,7 +19,7 @@ use PhpSpec\ObjectBehavior;
 
 class TextSanitizerSpec extends ObjectBehavior
 {
-    function it_fails_when_no_text_is_given()
+    function it_fails_when_no_text_is_given(): void
     {
         $exception = '\Gnugat\Redaktilo\Exception\InvalidArgumentException';
 
@@ -35,7 +37,7 @@ class TextSanitizerSpec extends ObjectBehavior
         $this->shouldThrow($exception)->duringSanitize($input);
     }
 
-    function it_returns_the_given_text_instance(Text $text, File $file)
+    function it_returns_the_given_text_instance(Text $text, File $file): void
     {
         $input = [
             'text' => $text,

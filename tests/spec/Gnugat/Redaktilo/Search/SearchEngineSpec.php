@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -16,7 +18,7 @@ use PhpSpec\ObjectBehavior;
 
 class SearchEngineSpec extends ObjectBehavior
 {
-    function let(SearchStrategy $searchStrategy)
+    function let(SearchStrategy $searchStrategy): void
     {
         $this->registerStrategy($searchStrategy);
     }
@@ -25,7 +27,7 @@ class SearchEngineSpec extends ObjectBehavior
         SearchStrategy $searchStrategy1,
         SearchStrategy $searchStrategy2,
         SearchStrategy $searchStrategy3,
-    ) {
+    ): void {
         $pattern = '/ac/';
 
         $searchStrategy1->supports($pattern)->willReturn(true);
@@ -39,7 +41,7 @@ class SearchEngineSpec extends ObjectBehavior
         $this->resolve($pattern)->shouldReturn($searchStrategy3);
     }
 
-    function it_resolves_registered_strategies(SearchStrategy $searchStrategy)
+    function it_resolves_registered_strategies(SearchStrategy $searchStrategy): void
     {
         $pattern = 'We are now no longer the Knights who say Ni.';
 
@@ -48,7 +50,7 @@ class SearchEngineSpec extends ObjectBehavior
         $this->resolve($pattern)->shouldBe($searchStrategy);
     }
 
-    function it_fails_when_the_strategy_is_not_supported(SearchStrategy $searchStrategy)
+    function it_fails_when_the_strategy_is_not_supported(SearchStrategy $searchStrategy): void
     {
         $pattern = 'We are now no longer the Knights who say Ni.';
         $exception = '\Gnugat\Redaktilo\Exception\NotSupportedException';

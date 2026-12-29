@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -18,7 +20,7 @@ class SameSearchStrategySpec extends ObjectBehavior
 {
     const FILENAME = '%s/tests/fixtures/sources/life-of-brian.txt';
 
-    function let(Text $text)
+    function let(Text $text): void
     {
         $rootPath = __DIR__.'/../../../../..';
 
@@ -28,12 +30,12 @@ class SameSearchStrategySpec extends ObjectBehavior
         $text->getLines()->willReturn($lines);
     }
 
-    function it_is_a_search_strategy()
+    function it_is_a_search_strategy(): void
     {
         $this->shouldImplement('Gnugat\Redaktilo\Search\SearchStrategy');
     }
 
-    function it_supports_lines()
+    function it_supports_lines(): void
     {
         $line = 'Sir Bedevere: Good. Now, why do witches burn?';
         $rawLine = $line."\n";
@@ -44,7 +46,7 @@ class SameSearchStrategySpec extends ObjectBehavior
         $this->supports($lineNumber)->shouldBe(false);
     }
 
-    function it_finds_above_occurences(Text $text)
+    function it_finds_above_occurences(Text $text): void
     {
         $aboveLine = '[A guard sniggers]';
         $aboveLineNumber = 1;
@@ -67,7 +69,7 @@ class SameSearchStrategySpec extends ObjectBehavior
         $this->findAbove($text, $aboveLine)->shouldBe($aboveLineNumber);
     }
 
-    function it_finds_below_occurences(Text $text)
+    function it_finds_below_occurences(Text $text): void
     {
         $aboveLine = '[A guard sniggers]';
         $currentLine = '[More sniggering]';
@@ -86,7 +88,7 @@ class SameSearchStrategySpec extends ObjectBehavior
         $this->findBelow($text, $belowLine)->shouldBe($belowLineNumber);
     }
 
-    function it_finds_relatively_to_the_first_line(Text $text)
+    function it_finds_relatively_to_the_first_line(Text $text): void
     {
         $pattern = '[Sniggering]';
         $lineNumber = 5;

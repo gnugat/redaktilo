@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -21,21 +23,20 @@ use Gnugat\Redaktilo\Text;
  */
 class InvalidLineNumberException extends InvalidArgumentException
 {
-    /**
-     * @param string $message
-     */
-    public function __construct(private $lineNumber, private Text $text, $message)
-    {
+    public function __construct(
+        private mixed $lineNumber,
+        private Text $text,
+        string $message,
+    ) {
         parent::__construct($message);
     }
 
-    public function getLineNumber()
+    public function getLineNumber(): mixed
     {
         return $this->lineNumber;
     }
 
-    /** @return Text */
-    public function getText()
+    public function getText(): Text
     {
         return $this->text;
     }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Redaktilo project.
  *
@@ -17,17 +19,17 @@ use Gnugat\Redaktilo\Text;
 class TextSanitizer implements InputSanitizer
 {
     /**
-     * @return Text
+     * @param array<string, mixed> $input
      *
      * @throws InvalidArgumentException If the text parameter is missing
      * @throws InvalidArgumentException If the text parameter is not an instance of Text
      */
-    public function sanitize(array $input)
+    public function sanitize(array $input): Text
     {
         if (!isset($input['text'])) {
             throw new InvalidArgumentException('A \'text\' entry should have been given in the input array');
         }
-        if (!is_object($input['text']) || !($input['text'] instanceof Text)) {
+        if (!$input['text'] instanceof Text) {
             throw new InvalidArgumentException('The \'text\' entry should be an instance of Text');
         }
 
