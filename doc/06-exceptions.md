@@ -36,10 +36,10 @@ Here's the list of the exceptions that can be thrown:
 
 namespace Gnugat\Redaktilo\Exception;
 
-class CommandNotFoundException extends \Exception implements Exception
+class CommandNotFoundException extends \LogicException implements Exception
 {
-    public function getName();
-    public function getCommands();
+    public function getName(): string;
+    public function getCommands(): array;
 }
 ```
 
@@ -50,10 +50,10 @@ class CommandNotFoundException extends \Exception implements Exception
 
 namespace Gnugat\Redaktilo\Exception;
 
-class NotSupportedException extends \Exception implements Exception
+class NotSupportedException extends \LogicException implements Exception
 {
-    public function getPattern();
-    public function getSearchStrategies();
+    public function getPattern(): mixed;
+    public function getSearchStrategies(): array;
 }
 ```
 
@@ -64,10 +64,10 @@ class NotSupportedException extends \Exception implements Exception
 
 namespace Gnugat\Redaktilo\Exception;
 
-class PatternNotFoundException extends \Exception implements Exception
+class PatternNotFoundException extends \RuntimeException implements Exception
 {
-    public function getPattern();
-    public function getText();
+    public function getPattern(): mixed;
+    public function getText(): Text;
 }
 ```
 
@@ -78,10 +78,10 @@ class PatternNotFoundException extends \Exception implements Exception
 
 namespace Gnugat\Redaktilo\Exception;
 
-class InvalidLineNumberException extends \InvalidArgumentException implements Exception
+class InvalidLineNumberException extends InvalidArgumentException
 {
-    public function getLineNumber();
-    public function getText();
+    public function getLineNumber(): mixed;
+    public function getText(): Text;
 }
 ```
 
@@ -92,11 +92,11 @@ class InvalidLineNumberException extends \InvalidArgumentException implements Ex
 
 namespace Gnugat\Redaktilo\Exception;
 
-class DifferentLineBreaksFoundException extends \Exception implements Exception
+class DifferentLineBreaksFoundException extends \RuntimeException implements Exception
 {
-    public function getString();
-    public function getNumberLineBreakOther();
-    public function getNumberLineBreakWindows();
+    public function getString(): string;
+    public function getNumberLineBreakOther(): int;
+    public function getNumberLineBreakWindows(): int;
 }
 ```
 
@@ -109,7 +109,7 @@ namespace Gnugat\Redaktilo\Exception;
 
 class FileNotFoundException extends \RuntimeException implements Exception
 {
-    public function getPath();
+    public function getPath(): string;
 }
 ```
 
@@ -122,7 +122,7 @@ namespace Gnugat\Redaktilo\Exception;
 
 class IOException extends \RuntimeException implements Exception
 {
-    public function getPath();
+    public function getPath(): string;
 }
 ```
 

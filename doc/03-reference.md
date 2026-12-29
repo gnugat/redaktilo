@@ -20,22 +20,22 @@ namespace Gnugat\Redaktilo;
 
 class Editor
 {
-    public function open($filename, $force = false);
-    public function save(File $file, $filename = null);
+    public function open(string $filename, bool $force = false): File;
+    public function save(File $file, ?string $filename = null): void;
 
     // Throw Gnugat\Redaktilo\Exception\PatternNotFoundException
-    public function jumpAbove(Text $text, $pattern, $location = null);
-    public function jumpBelow(Text $text, $pattern, $location = null);
-    public function hasBelow(Text $text, $pattern, $location = null);
-    public function hasAbove(Text $text, $pattern, $location = null);
+    public function jumpAbove(Text $text, mixed $pattern, ?int $location = null): void;
+    public function jumpBelow(Text $text, mixed $pattern, ?int $location = null): void;
+    public function hasBelow(Text $text, mixed $pattern, ?int $location = null): bool;
+    public function hasAbove(Text $text, mixed $pattern, ?int $location = null): bool;
 
-    public function insertAbove(Text $text, $addition, $location = null);
-    public function insertBelow(Text $text, $addition, $location = null);
-    public function replace(Text $text, $replacement, $location = null);
-    public function replaceAll(Text $text, $pattern, $replacement);
-    public function remove(Text $text, $location = null);
+    public function insertAbove(Text $text, string $addition, ?int $location = null): void;
+    public function insertBelow(Text $text, string $addition, ?int $location = null): void;
+    public function replace(Text $text, callable $replacement, ?int $location = null): void;
+    public function replaceAll(Text $text, string $pattern, string $replacement): void;
+    public function remove(Text $text, ?int $location = null): void;
 
-    public function run($name, array $input); // Throws Gnugat\Redaktilo\Exception\CommandNotFoundException
+    public function run(string $name, array $input): void; // Throws Gnugat\Redaktilo\Exception\CommandNotFoundException
 }
 ```
 
@@ -132,7 +132,7 @@ require_once __DIR__.'/vendor/autoload.php';
 
 use Gnugat\Redaktilo\EditorFactory;
 
-$replace = function ($line) {
+$replace = function (string $line): string {
     return strtoupper($line);
 };
 
@@ -163,27 +163,27 @@ namespace Gnugat\Redaktilo;
 class Text
 {
     // factory methods
-    public static function fromString($string);
-    public static function fromArray(array $lines, $lineBreak = PHP_EOL);
+    public static function fromString(string $string): static;
+    public static function fromArray(array $lines, string $lineBreak = PHP_EOL): static;
 
-    public function getLines();
-    public function setLines(array $lines);
-    public function getLength();
+    public function getLines(): array;
+    public function setLines(array $lines): void;
+    public function getLength(): int;
 
-    public function getLineBreak();
-    public function setLineBreak($lineBreak);
+    public function getLineBreak(): string;
+    public function setLineBreak(string $lineBreak): void;
 
-    public function map($callback);
+    public function map(callable $callback): void;
 
-    // Throws InvalidLineNumberException if $lineNumber is not a positive integer lower than the length
-    public function setCurrentLineNumber($lineNumber);
-    public function getCurrentLineNumber();
-    public function incrementCurrentLineNumber($number);
-    public function decrementCurrentLineNumber($number);
+    // Throws InvalidLineNumberException if $lineNumber is negative, or not lower than the length
+    public function setCurrentLineNumber(int $lineNumber): void;
+    public function getCurrentLineNumber(): int;
+    public function incrementCurrentLineNumber(int $number): void;
+    public function decrementCurrentLineNumber(int $number): void;
 
-    // Throws InvalidLineNumberException if $lineNumber is not a positive integer lower than the length
-    public function getLine($lineNumber = null);
-    public function setLine($line, $lineNumber = null);
+    // Throws InvalidLineNumberException if $lineNumber is negative, or not lower than the length
+    public function getLine(?int $lineNumber = null): string;
+    public function setLine(string $line, ?int $lineNumber = null): void;
 }
 ```
 
@@ -224,8 +224,8 @@ namespace Gnugat\Redaktilo;
 
 class File extends Text
 {
-    public function getFilename();
-    public function setFilename($filename);
+    public function getFilename(): ?string;
+    public function setFilename(string $filename): void;
 
     // ... (Text methods)
 }

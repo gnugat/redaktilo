@@ -59,10 +59,10 @@ use Gnugat\Redaktilo\Text;
 
 interface SearchStrategy
 {
-    public function findAbove(Text $text, $pattern, $location = null);
-    public function findBelow(Text $text, $pattern, $location = null);
+    public function findAbove(Text $text, mixed $pattern, ?int $location = null): int|false;
+    public function findBelow(Text $text, mixed $pattern, ?int $location = null): int|false;
 
-    public function supports($pattern);
+    public function supports(mixed $pattern): bool;
 }
 ```
 
@@ -85,11 +85,10 @@ $command = new DoSomethingCommand();
 
 $builder = EditorFactory::createBuilder();
 $builder->addCommand($command);
-$commandInvoker = $builder->getCommandInvoker();
 $editor = $builder->getEditor();
 $file = $editor->open('/tmp/menu_spam.txt', true);
 
-$editor->run('do_something', array('text' => $file));
+$editor->run('do_something', ['text' => $file]);
 ```
 
 `Editor` actually uses the `CommandInvoker` in its following methods:
@@ -112,8 +111,8 @@ namespace Gnugat\Redaktilo\Command;
 
 interface Command
 {
-    public function getName();
-    public function execute(array $input);
+    public function getName(): string;
+    public function execute(array $input): void;
 }
 ```
 
@@ -137,7 +136,7 @@ namespace Gnugat\Redaktilo\Command\Sanitizer;
 
 interface InputSanitizer
 {
-    public function sanitize(array $input);
+    public function sanitize(array $input): mixed;
 }
 ```
 
