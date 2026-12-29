@@ -104,12 +104,12 @@ exceptions, you can use `Editor#hasBelow()` and `Editor#hasAbove()` method inste
 $editor->hasBelow($montyMenu, 'Beans', 0); // false
 ```
 
-If you need to go to the first occurence in the whole file (regardless of the
-current line), you can use:
+If you need to start from a given line (regardless of the current one), you can
+pass its number as the third argument. The search begins on the line below it:
 
 ```php
-// Jumps to the first line matching the pattern, starting from the line 0
-$editor->jumpBelow($montyMenu, '/eg/', 0); // Current line: 1 (which is 'Egg')
+// Jumps to the first line matching the pattern, below the line 0
+$editor->jumpBelow($montyMenu, '/Eg/', 0); // Current line: 1 (which is 'Egg')
 ```
 
 The lookup can also be done using regex:
