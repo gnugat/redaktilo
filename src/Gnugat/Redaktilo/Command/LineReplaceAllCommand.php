@@ -12,6 +12,7 @@
 namespace Gnugat\Redaktilo\Command;
 
 use Gnugat\Redaktilo\Command\Sanitizer\TextSanitizer;
+use Gnugat\Redaktilo\Exception\InvalidArgumentException;
 use Gnugat\Redaktilo\Service\ContentFactory;
 use Gnugat\Redaktilo\Text;
 
@@ -26,6 +27,9 @@ class LineReplaceAllCommand implements Command
     ) {
     }
 
+    /**
+     * @throws InvalidArgumentException If the pattern isn't a valid regular expression
+     */
     public function execute(array $input)
     {
         $text = $this->textSanitizer->sanitize($input);
@@ -34,6 +38,9 @@ class LineReplaceAllCommand implements Command
 
         $content = $this->contentFactory->make($text);
         $replacedContent = preg_replace($pattern, $replacement, $content);
+        if (null === $replacedContent) {
+            throw new InvalidArgumentException('Invalid pattern');
+        }
         $replacedText = Text::fromString($replacedContent);
         $text->setLines($replacedText->getLines());
     }

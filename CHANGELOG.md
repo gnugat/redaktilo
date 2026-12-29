@@ -1,5 +1,14 @@
 # Changes between versions
 
+## 2.1.2: Invalid patterns
+
+* fixed `Editor#replaceAll()` removing all the lines when the pattern isn't a valid regular expression, it now throws an `InvalidArgumentException`
+
+Also:
+
+* added documentation comparing flat PHP with Redaktilo
+* fixed examples in the tutorial and the reference
+
 ## 2.1.1: All Symfony 6 and 7 versions
 
 * allowed Symfony Filesystem 6.0 to 6.3, and 7.0 to 7.3
