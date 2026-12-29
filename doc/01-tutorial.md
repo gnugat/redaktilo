@@ -204,6 +204,7 @@ The resulting file will be:
 * [Vocabulary](04-vocabulary.md)
 * [Extending](05-extending.md)
 * [Exceptions](06-exceptions.md)
+* [Flat PHP vs Redaktilo](07-flat-php.md)
 
 ## Previous readings
 

@@ -138,6 +138,10 @@ class InvalidArgumentException extends \InvalidArgumentException implements Exce
 }
 ```
 
+## Next readings
+
+* [Flat PHP vs Redaktilo](07-flat-php.md)
+
 ## Previous readings
 
 * [README](../README.md)

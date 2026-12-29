@@ -33,3 +33,6 @@ menu:
         exceptions:
             text: Exceptions
             relativeUrl: doc/06-exceptions.html
+        flat-php:
+            text: Flat PHP vs Redaktilo
+            relativeUrl: doc/07-flat-php.html

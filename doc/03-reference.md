@@ -243,12 +243,14 @@ $editor = EditorFactory::createEditor();
 $file = $editor->open('/tmp/and-now-for-something-completly-different.txt');
 // ... Edit the file
 $editor->save($file); // Actually writes on the filesystem
+```
 
 ## Next readings
 
 * [Vocabulary](04-vocabulary.md)
 * [Extending](05-extending.md)
 * [Exceptions](06-exceptions.md)
+* [Flat PHP vs Redaktilo](07-flat-php.md)
 
 ## Previous readings
 
