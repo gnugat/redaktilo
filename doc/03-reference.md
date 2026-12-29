@@ -141,8 +141,8 @@ $spamMenu = $editor->open('/tmp/spam-menu.txt', true);
 $editor->insertAbove($spamMenu, 'Egg'); // Current line number: 0
 $editor->insertBelow($spamMenu, 'Bacon'); // Current line number: 1
 $editor->replace($spamMenu, $replace);
-$editor->replaceAll($spamMenu, '/*/', 'Spam');
-$editor->remove($spamMenu);  // Current line number: 0
+$editor->replaceAll($spamMenu, '/.+/', 'Spam');
+$editor->remove($spamMenu); // Current line number: 1
 
 $editor->save($spamMenu, '/tmp/spam-menu.txt'); // Necessary to actually apply the changes on the filesystem
 ```
@@ -243,12 +243,14 @@ $editor = EditorFactory::createEditor();
 $file = $editor->open('/tmp/and-now-for-something-completly-different.txt');
 // ... Edit the file
 $editor->save($file); // Actually writes on the filesystem
+```
 
 ## Next readings
 
 * [Vocabulary](04-vocabulary.md)
 * [Extending](05-extending.md)
 * [Exceptions](06-exceptions.md)
+* [Flat PHP vs Redaktilo](07-flat-php.md)
 
 ## Previous readings
 

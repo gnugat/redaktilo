@@ -95,3 +95,4 @@ Next readings:
 * [Vocabulary](doc/04-vocabulary.md)
 * [Extending](doc/05-extending.md)
 * [Exceptions](doc/06-exceptions.md)
+* [Flat PHP vs Redaktilo](doc/07-flat-php.md)

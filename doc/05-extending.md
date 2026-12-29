@@ -151,6 +151,7 @@ Currently, here's the sanitizers provided out of the box:
 ## Next readings
 
 * [Exceptions](06-exceptions.md)
+* [Flat PHP vs Redaktilo](07-flat-php.md)
 
 ## Previous readings
 
